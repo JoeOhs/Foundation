@@ -51,6 +51,9 @@ import { NPNF212_TITLE, installNPNF212 } from './npnf212Import';
 import { NPNF213_TITLE, installNPNF213 } from './npnf213Import';
 import { NPNF214_TITLE, installNPNF214 } from './npnf214Import';
 import { SMITHS_TITLE, installSmiths } from './smithsImport';
+import { EASTON_TITLE, installEaston } from './eastonImport';
+import { ISBE_TITLE, installIsbe } from './isbeImport';
+import { HITCHCOCK_TITLE, installHitchcock } from './hitchcockImport';
 import { JFB_TITLE, installJfb } from './jfbImport';
 import { CALVIN_TITLE, installCalvinCommentaries } from './calvinCommentariesImport';
 import { CALVIN_INSTITUTES_TITLE, installCalvinInstitutes } from './calvinInstitutesImport';
@@ -1121,6 +1124,53 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       + 'volume of four. ~4,600 headword articles; reads in the study footer\'s Dictionary tab, not in a '
       + 'pane. Built by tools/smiths-dictionary/build.mjs, which refuses any module not marked public domain.',
     install: installSmiths,
+  },
+  {
+    id: 'easton_dictionary',
+    title: EASTON_TITLE,
+    language: 'en',
+    type: 'reference',
+    category: 'dictionary',
+    license: 'public domain',
+    licenseDetail:
+      'M. G. Easton (1823–1894), Illustrated Bible Dictionary, 3rd ed., Thomas Nelson, 1897 — public domain. '
+      + 'Text from the CrossWire SWORD "Easton" module v2.0.1 (DistributionLicense: Public Domain; text via '
+      + 'CCEL), without the illustrations, which the module does not include. 3,963 headword articles; reads '
+      + 'in the study footer\'s Dictionary tab. Built by tools/easton-dictionary/build.mjs, which refuses any '
+      + 'module not marked public domain.',
+    install: installEaston,
+  },
+  {
+    id: 'isbe_encyclopedia',
+    title: ISBE_TITLE,
+    language: 'en',
+    type: 'reference',
+    category: 'dictionary',
+    license: 'public domain',
+    licenseDetail:
+      'The International Standard Bible Encyclopedia, James Orr (1844–1913), general editor; Howard-Severance, '
+      + 'Chicago, 1915 — public domain. Text from the CrossWire SWORD "ISBE" module v2.2 (DistributionLicense: '
+      + 'Public Domain). Passages sampled against the 1915 scans match the 1915 text, but the module credits '
+      + 'Melvin Grove Kyle as revising editor (a 1929-revision post), so the exact printing is not determined. '
+      + 'Greek and Hebrew appear only in transliteration: the module omits the original script. Not the '
+      + 'Bromiley revision (1979–). 9,349 articles; reads in the study footer\'s Dictionary tab. Built by '
+      + 'tools/isbe-encyclopedia/build.mjs, which refuses any module not marked public domain.',
+    install: installIsbe,
+  },
+  {
+    id: 'hitchcock_names',
+    title: HITCHCOCK_TITLE,
+    language: 'en',
+    type: 'reference',
+    category: 'dictionary',
+    license: 'public domain',
+    licenseDetail:
+      "Hitchcock's Bible Names Dictionary, from Roswell D. Hitchcock's New and Complete Analysis of the Holy Bible "
+      + '(1869) — public domain. Text from the CrossWire SWORD "Hitchcock" module v2.0 (DistributionLicense: Public '
+      + 'Domain), itself built from the CCEL text. Seven names the module merges into the entry before them are split '
+      + 'back out. 2,623 names with their meanings; reads in the study footer’s Dictionary tab. Built by '
+      + 'tools/hitchcock-dictionary/build.mjs, which refuses any module not marked public domain.',
+    install: installHitchcock,
   },
   {
     id: 'jfb_commentary',

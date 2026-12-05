@@ -1,6 +1,6 @@
 # Smith's Bible Dictionary — bundle builder
 
-Builds `public/library/smiths.json`, the bundled copy of **Smith's Bible
+Builds `public/library/reference/smiths.json`, the bundled copy of **Smith's Bible
 Dictionary** (Dr. William Smith, 1884) that installs from the Library's
 "Dictionaries" section and reads in the study footer's Dictionary tab.
 
@@ -30,8 +30,10 @@ software.
 
 - The build **refuses to run** unless the module config declares
   `DistributionLicense=Public Domain`.
-- It fails if fewer than ~4,000 entries parse (a partial build), or if any
-  ThML markup survives into the output text.
+- It fails if fewer than 2,000 entries parse (the module has 4,639; the floor
+  only catches a broken parse), or if any
+  markup or entity survives into the output text. Shared helpers live in
+  `tools/shared/sword.mjs`.
 
 ## Output shape
 

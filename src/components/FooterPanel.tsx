@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { dictionaryLookup, hasStrongsData, strongsSmartSearch, type DictionaryHit } from '../db';
+import { dictionaryArticle, dictionaryLookup, hasStrongsData, strongsSmartSearch, type DictionaryHit } from '../db';
 import { clearSearchHistory, loadSearchHistory, pushSearchHistory } from '../searchHistory';
 import FooterCommentary from './FooterCommentary';
 import ReferenceText from './ReferenceText';
@@ -91,7 +91,10 @@ export default function FooterPanel({
   const [letter, setLetter] = useState<string | null>(null);
   const [hits, setHits] = useState<DictionaryHit[]>([]);
   const [selectedId, setSelectedId] = useState<number | null>(null);
+  const [articleText, setArticleText] = useState<string | null>(null);
   const [error, setError] = useState('');
+  const [articleError, setArticleError] = useState('');
+  const lookupSeq = useRef(0);
 
   // ---- concordance state ----
   const [concInput, setConcInput] = useState(cachedConcordance?.input ?? '');
@@ -146,27 +149,45 @@ export default function FooterPanel({
     );
   }, [dictionaries]);
 
-  const runLookup = useCallback(async (sourceId: number, term: string, limit?: number) => {
+  // Only the newest lookup may update the list: a slow response for an
+  // earlier query, letter or dictionary is dropped.
+  const runLookup = useCallback(async (sourceId: number, term: string, limit?: number | null) => {
+    const seq = ++lookupSeq.current;
     try {
       const rows = await dictionaryLookup(sourceId, term, limit);
+      if (seq !== lookupSeq.current) return;
       setHits(rows);
       setError('');
       setSelectedId((prev) =>
         prev !== null && rows.some((r) => r.id === prev) ? prev : rows[0]?.id ?? null,
       );
     } catch (e) {
+      if (seq !== lookupSeq.current) return;
       setHits([]);
       setError(String(e));
     }
   }, []);
 
   useEffect(() => {
-    if (dictionaryId === null) { setHits([]); setSelectedId(null); return; }
+    if (dictionaryId === null) { lookupSeq.current++; setHits([]); setSelectedId(null); return; }
     const q = query.trim();
     if (q) void runLookup(dictionaryId, q);
-    else if (letter) void runLookup(dictionaryId, letter, 1000);
-    else { setHits([]); setSelectedId(null); }
+    else if (letter) void runLookup(dictionaryId, letter, null);
+    else { lookupSeq.current++; setHits([]); setSelectedId(null); }
   }, [dictionaryId, query, letter, runLookup]);
+
+  // The article text loads for the selected entry alone; a response for a
+  // previously selected entry is dropped.
+  useEffect(() => {
+    setArticleText(null);
+    setArticleError('');
+    if (selectedId === null) return;
+    let current = true;
+    dictionaryArticle(selectedId)
+      .then((t) => { if (current) setArticleText(t); })
+      .catch((e) => { if (current) setArticleError(String(e)); });
+    return () => { current = false; };
+  }, [selectedId]);
 
   // ---- resize ----
   const startResize = (e: React.MouseEvent) => {
@@ -263,6 +284,15 @@ export default function FooterPanel({
   ) : (
     <div className="footer-split">
       <div className="footer-controls">
+        <select
+          aria-label="Dictionary"
+          value={dictionaryId ?? ''}
+          onChange={(e) => setDictionaryId(Number(e.target.value))}
+        >
+          {dictionaries.map((d) => (
+            <option key={d.id} value={d.id}>{d.title}</option>
+          ))}
+        </select>
         <input
           type="search"
           placeholder="Look up a word…"
@@ -280,16 +310,6 @@ export default function FooterPanel({
             </button>
           ))}
         </div>
-        {dictionaries.length > 1 && (
-          <select
-            value={dictionaryId ?? ''}
-            onChange={(e) => setDictionaryId(Number(e.target.value))}
-          >
-            {dictionaries.map((d) => (
-              <option key={d.id} value={d.id}>{d.title}</option>
-            ))}
-          </select>
-        )}
       </div>
       {(hits.length > 0 || error || query.trim() || letter) && (
         <div className="footer-results">
@@ -318,7 +338,8 @@ export default function FooterPanel({
         {selected ? (
           <>
             <div className="footer-article-word">{selected.word}</div>
-            {selected.text.split(/\n{2,}/).map((p, i) => (
+            {articleError && <div className="import-warning">⚠ {articleError}</div>}
+            {(articleText ?? '').split(/\n{2,}/).map((p, i) => (
               <p key={i}>
                 <ReferenceText
                   text={p}

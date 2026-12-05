@@ -96,10 +96,10 @@ running list of what's done and what's next, not a commitment.
   `sources → books → entries` model with no new tables). Clicking a
   Strong's-tagged word while the footer is open feeds it the word in
   parallel with the concordance. The `dictionary` `SourceCategory` routes
-  "opening" a work to the footer instead of a pane; in the Library it files
-  under the **Add-ons** section beside the Strong's add-on, not as a
-  category section of its own — like Strong's, it augments study around the
-  text rather than adding a pane work.
+  "opening" a work to the footer instead of a pane; in the Library every
+  dictionary files under its own collapsible **Dictionaries** section (it
+  used to sit under Add-ons beside Strong's, until a second dictionary
+  arrived).
   **Provenance:** the text is the CrossWire SWORD "Smith" module —
   hand-transcribed, `DistributionLicense: Public Domain` — chosen over the
   archive.org page scans (e.g. `dictionaryofbwi01smit`), whose ABBYY OCR is
@@ -107,7 +107,51 @@ running list of what's done and what's next, not a commitment.
   the four-volume unabridged edition. Built by
   `tools/smiths-dictionary/build.mjs` (standalone, run outside the app), which
   refuses any module not marked public domain and fails the build if any
-  markup or fewer than ~4,000 entries survive parsing.
+  markup or fewer than 2,000 entries (of 4,639) survive parsing.
+  **Easton's Bible Dictionary (1897)** ships beside it as a second bundled
+  dictionary (3,963 articles), and the Dictionary tab's picker, always
+  visible above the search box, switches between them. **Provenance:**
+  M. G. Easton, *Illustrated Bible Dictionary*, 3rd ed., Thomas Nelson,
+  1897, from the CrossWire SWORD "Easton" module v2.0.1
+  (`DistributionLicense: Public Domain`, text via CCEL), without the
+  illustrations, which the module does not include. Built by
+  `tools/easton-dictionary/build.mjs`; the dictionary builders share
+  `tools/shared/sword.mjs`, and the installers share
+  `src/dictionaryImport.ts`. Source anomalies: the module is `zLD`
+  (compressed), not `RawLD` like Smith's; KADESH and SALMON each have two
+  distinct articles under one headword, and both ship; some `osisRef`
+  attributes are wrong (entry "A" tags "11" as Gen 1:11 where Rev 1:11 is
+  meant), harmless because only the visible reference text ships; there
+  are no X headwords.
+  **The International Standard Bible Encyclopedia (1915)** ships as a
+  third, much larger dictionary (9,349 articles, a 22 MB bundle).
+  **Provenance:** James Orr, general editor (Howard-Severance, Chicago,
+  1915), from the CrossWire SWORD "ISBE" module v2.2
+  (`DistributionLicense: Public Domain`), built by
+  `tools/isbe-encyclopedia/build.mjs`. **Edition finding:** the module
+  credits Melvin Grove Kyle as "Revising Editor", a post from the 1929
+  revision, yet every passage sampled against the 1915 volume 1 scans
+  matches the 1915 text; the exact printing is not determined, and the
+  provenance note says so. Both printings are public domain in the US; the
+  Bromiley revision (1979–) is never used. **Source anomalies:** Greek and
+  Hebrew appear only in transliteration (the original script Orr prints is
+  absent throughout); a few transliterations are damaged (`¦`, `ø`, `>`);
+  31 records are headwords with an empty body and are skipped; about 40
+  tables are flattened to one line per row in the source; references use
+  Online Bible abbreviations. To carry an encyclopedia this size, the
+  footer now lists headwords only and fetches the selected article alone,
+  and letter browsing is uncapped (ISBE's A and S each pass 1,000).
+  Installing takes about 15 seconds; uninstalling about a minute.
+  **Hitchcock's Bible Names Dictionary (1869)** ships as a fourth:
+  2,623 proper names with their meanings, from the CrossWire SWORD
+  "Hitchcock" module v2.0 (`DistributionLicense: Public Domain`, built
+  from the CCEL text), by `tools/hitchcock-dictionary/build.mjs`. Every
+  name and meaning matches the CCEL text; the module merges seven names
+  into the record before them (Aijeleth-Shahar into AIATH, Caleb-Ephratah,
+  El-elohe-Israel, Pahath-Moab, Perez-Uzza, Phalti Palti, and Shiloh (name
+  of a city)), which the build splits back out and fails on any other.
+  ABEL, ELI, NOAH and RAHAB each ship twice, as in the source.
+  Installing and uninstalling each take a few seconds.
 - **Footer commentary: Jamieson, Fausset & Brown (1871).** The study
   footer's Commentary tab, shipping **JFB** as a bundled Library work —
   19,442 verse-anchored comments across all 66 books. A new source *type*,
@@ -1335,6 +1379,11 @@ running list of what's done and what's next, not a commitment.
 
 ## Near-term
 
+- **Remember the selected dictionary.** The footer's Dictionary picker
+  defaults to the installed dictionary with the lowest source id and does
+  not persist the choice. Reinstalling Smith's gives it a new id, which can
+  make Easton's the default. Persist the picked dictionary (by title, so a
+  reinstall keeps it) alongside the footer's other saved state.
 - **Remote-fetched manifest.** The library list is currently bundled with the
   app (`LIBRARY_MANIFEST` in `src/library.ts`), so adding a translation means
   shipping a new build. Once the project has a public repo, move the
