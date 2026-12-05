@@ -93,6 +93,7 @@ export default function FooterPanel({
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [articleText, setArticleText] = useState<string | null>(null);
   const [error, setError] = useState('');
+  const [articleError, setArticleError] = useState('');
   const lookupSeq = useRef(0);
 
   // ---- concordance state ----
@@ -179,11 +180,12 @@ export default function FooterPanel({
   // previously selected entry is dropped.
   useEffect(() => {
     setArticleText(null);
+    setArticleError('');
     if (selectedId === null) return;
     let current = true;
     dictionaryArticle(selectedId)
       .then((t) => { if (current) setArticleText(t); })
-      .catch((e) => { if (current) setError(String(e)); });
+      .catch((e) => { if (current) setArticleError(String(e)); });
     return () => { current = false; };
   }, [selectedId]);
 
@@ -336,6 +338,7 @@ export default function FooterPanel({
         {selected ? (
           <>
             <div className="footer-article-word">{selected.word}</div>
+            {articleError && <div className="import-warning">⚠ {articleError}</div>}
             {(articleText ?? '').split(/\n{2,}/).map((p, i) => (
               <p key={i}>
                 <ReferenceText

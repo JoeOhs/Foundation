@@ -112,8 +112,9 @@ export function parseZLD(files, base, toText) {
     const block = blocks[b];
     if (!block || e >= block.readUInt32LE(0)) throw new Error(`Index record ${i} (${key}) points past block ${b} entry ${e}`);
     const eo = block.readUInt32LE(4 + e * 8), es = block.readUInt32LE(8 + e * 8);
+    if (eo + es > block.length) throw new Error(`Index record ${i} (${key}) runs past the end of block ${b}`);
     const raw = block.toString('utf8', eo, eo + es).replace(/\0+$/, '');
-    if (raw.includes('�')) throw new Error(`Index record ${i} (${key}) is not valid UTF-8`);
+    if (key.includes('�') || raw.includes('�')) throw new Error(`Index record ${i} (${key}) is not valid UTF-8`);
 
     if (raw.startsWith('@LINK')) aliases.push({ key, raw });
     else if (!key.trim() || !raw.trim()) skipped.push({ key, why: 'empty key or body' });
