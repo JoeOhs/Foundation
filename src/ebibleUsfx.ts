@@ -35,7 +35,7 @@ const decode = (s: string) =>
   s.replace(/&(amp|lt|gt|quot|apos|#(\d+)|#x([0-9a-f]+));/gi, (m, name: string, dec?: string, hex?: string) =>
     dec ? String.fromCodePoint(+dec) : hex ? String.fromCodePoint(parseInt(hex, 16)) : ENTITIES[name] ?? m);
 
-function parseUsfx(xml: string, title: string): ParsedSource {
+function parseUsfx(xml: string, title: string, requireBooks: string[]): ParsedSource {
   const books: ParsedBook[] = CANONICAL_BOOKS.map((name) => ({ name, entries: [] }));
   let skipDepth = 0;
   let cur: { book: number; chapter: number; verse: number; text: string } | null = null;
@@ -72,16 +72,25 @@ function parseUsfx(xml: string, title: string): ParsedSource {
   flush();
 
   // A dropped or renamed book upstream must fail the install, not ship a
-  // quietly incomplete Bible.
-  const missing = books.filter((b) => !b.entries.length).map((b) => b.name);
+  // quietly incomplete Bible. Books beyond the required ones (a partial
+  // translation that has grown) install too.
+  const present = books.filter((b) => b.entries.length);
+  const missing = requireBooks.filter((n) => !present.some((b) => b.name === n));
   if (missing.length) throw new Error(`Download is missing: ${missing.join(', ')}`);
-  return { suggestedTitle: title, suggestedType: 'bible', structure: 'verse-keyed', books, warnings: [] };
+  return { suggestedTitle: title, suggestedType: 'bible', structure: 'verse-keyed', books: present, warnings: [] };
 }
 
 // Unzips an eBible USFX download and parses it. `expectCopyright` must
-// appear in the zip's own copr.htm: if eBible ever swaps the file for a
-// different or copyrighted edition, the install fails instead of shipping.
-export function ebibleUsfxToParsedSource(zip: Uint8Array, title: string, expectCopyright: string): ParsedSource {
+// appear in the zip's own copr.htm (tags stripped, whitespace collapsed):
+// if eBible ever swaps the file for a different or copyrighted edition, the
+// install fails instead of shipping. `requireBooks` (canonical names)
+// defaults to all 66; partial translations list the books they have.
+export function ebibleUsfxToParsedSource(
+  zip: Uint8Array,
+  title: string,
+  expectCopyright: string,
+  requireBooks: string[] = CANONICAL_BOOKS,
+): ParsedSource {
   let files: Record<string, Uint8Array>;
   try {
     files = unzipSync(zip);
@@ -91,8 +100,8 @@ export function ebibleUsfxToParsedSource(zip: Uint8Array, title: string, expectC
   const copr = files['copr.htm'];
   const usfx = Object.keys(files).find((n) => n.endsWith('_usfx.xml'));
   if (!copr || !usfx) throw new Error('Download is missing copr.htm or the USFX text');
-  if (!strFromU8(copr).replace(/\s+/g, ' ').includes(expectCopyright)) {
+  if (!strFromU8(copr).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').includes(expectCopyright)) {
     throw new Error(`License statement changed upstream (expected “${expectCopyright}”) — not installing`);
   }
-  return parseUsfx(strFromU8(files[usfx]), title);
+  return parseUsfx(strFromU8(files[usfx]), title, requireBooks);
 }

@@ -1,5 +1,6 @@
 import { fetch as httpFetch } from '@tauri-apps/plugin-http';
 import { insertParsedSource, insertTocEntries } from './db';
+import { CANONICAL_BOOKS } from './bibleMeta';
 import { ebibleUsfxToParsedSource } from './ebibleUsfx';
 import {
   asChapterTocWork, bibleJsonToParsedSource, scrollmapperJsonToParsedSource,
@@ -99,7 +100,13 @@ export interface LibraryEntry {
   // ebible-usfx only: text that must appear in the zip's own copr.htm, so
   // an upstream swap to a different edition fails the install.
   expectCopyright?: string;
+  // ebible-usfx only: canonical books that must be present (default: all
+  // 66). Partial translations list what they have; more installs too.
+  requireBooks?: string[];
 }
+
+const OT = CANONICAL_BOOKS.slice(0, 39);
+const NT = CANONICAL_BOOKS.slice(39);
 
 // Curated manually, not fetched from a remote index (yet — see ROADMAP.md).
 // Every entry here has been individually checked for public-domain status;
@@ -251,6 +258,17 @@ export const LIBRARY_MANIFEST: LibraryEntry[] = [
     format: 'scrollmapper-json',
     url: 'https://raw.githubusercontent.com/scrollmapper/bible_databases/master/formats/json/Webster.json',
   },
+  {
+    id: 'en_rotherham',
+    title: 'Rotherham’s Emphasised Bible (1902)',
+    language: 'en',
+    type: 'bible',
+    category: 'bible',
+    license: 'public domain',
+    licenseDetail: 'J. B. Rotherham’s Emphasised Bible (Samuel Bagster & Sons, 1902); Rotherham died 1910 — public domain. Rotherham’s comma-pauses come through, but his special emphasis signs are not reproduced in this plain text.',
+    format: 'scrollmapper-json',
+    url: 'https://raw.githubusercontent.com/scrollmapper/bible_databases/master/formats/json/Rotherham.json',
+  },
   // ---- eBible.org (zipped USFX; see docs/BIBLE-LICENSE-AUDIT-ENGLISH.md) ----
   // The zips also carry the deuterocanon and front matter; only the 66
   // canonical books are installed. Footnotes, cross-references and Psalm
@@ -290,6 +308,47 @@ export const LIBRARY_MANIFEST: LibraryEntry[] = [
     format: 'ebible-usfx',
     url: 'https://ebible.org/Scriptures/engwmb_usfx.zip',
     expectCopyright: 'The World Messianic Bible is in the Public Domain.',
+  },
+  // eBible's copyright page for these three only says "Public Domain"
+  // under the edition's own title, so the guard pins the two together.
+  {
+    id: 'en_leeser',
+    title: 'Leeser Tanakh (1853)',
+    language: 'en',
+    type: 'bible',
+    category: 'bible',
+    license: 'public domain',
+    licenseDetail: 'Isaac Leeser’s 1853 English Tanakh (Old Testament only); Leeser died 1868 — public domain. Verses follow English numbering; where the Hebrew numbers differ, Leeser’s Hebrew verse number is kept in parentheses, e.g. “(51:4)”.',
+    format: 'ebible-usfx',
+    url: 'https://ebible.org/Scriptures/englee_usfx.zip',
+    expectCopyright: 'The Isaac Leeser Tanakh (Jewish Bible) Public Domain',
+    requireBooks: OT,
+  },
+  {
+    id: 'en_noyes',
+    title: 'Noyes Bible (1869)',
+    language: 'en',
+    type: 'bible',
+    category: 'bible',
+    license: 'public domain',
+    licenseDetail: 'George R. Noyes’s translation (American Unitarian Association, 1869); Noyes died 1868 — public domain. Only Job–Malachi of the Old Testament, plus the New Testament from Tischendorf’s Greek text. Italics in the print mark emphasis, and brackets hold the translator’s comments.',
+    format: 'ebible-usfx',
+    url: 'https://ebible.org/Scriptures/engnoy_usfx.zip',
+    expectCopyright: 'The Holy Bible, translated into English by George Noyes (1869) Public Domain',
+    requireBooks: [...CANONICAL_BOOKS.slice(17, 39), ...NT],
+  },
+  {
+    id: 'en_oeb',
+    title: 'Open English Bible (NT, Psalms and selected OT)',
+    language: 'en',
+    type: 'bible',
+    category: 'bible',
+    license: 'CC0',
+    licenseDetail: 'Modern translation dedicated to the public domain (CC0) by OpenEnglishBible.org. Still in progress: the New Testament is complete, but only part of the Old Testament is translated so far. Reinstall to pick up newly released books.',
+    format: 'ebible-usfx',
+    url: 'https://ebible.org/Scriptures/engoebus_usfx.zip',
+    expectCopyright: 'The Holy Bible, Open English Bible translation, U. S. spelling edition Public Domain',
+    requireBooks: ['Genesis', 'Joshua', 'Ruth', 'Esther', 'Psalms', ...CANONICAL_BOOKS.slice(27, 39), ...NT],
   },
   // ---- extra-biblical ----
   // `type: 'extra-biblical'`, installed as a freeform work with a chapter
@@ -378,7 +437,7 @@ export async function downloadAndInstall(
   } else if (entry.format === 'ebible-usfx') {
     if (!entry.expectCopyright) throw new Error(`${entry.id}: ebible-usfx entries need expectCopyright`);
     const zip = new Uint8Array(await res.arrayBuffer());
-    parsed = ebibleUsfxToParsedSource(zip, entry.title, entry.expectCopyright);
+    parsed = ebibleUsfxToParsedSource(zip, entry.title, entry.expectCopyright, entry.requireBooks);
   } else {
     const data: BibleJsonBook[] = await res.json();
     parsed = bibleJsonToParsedSource(data, entry.title);

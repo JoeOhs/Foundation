@@ -376,6 +376,27 @@ Findings from the real downloads:
   keeps only as footnotes (e.g. Luke 17:36, Acts 8:37, Acts 15:34) are
   empty and skipped, and Romans 16:25–27 sits at 14:24–26.
 
+### Second batch (2026-12-05)
+
+Added: Leeser (`englee`), Noyes (`engnoy`), Open English Bible (`engoebus`)
+and Rotherham (scrollmapper). The eBible importer now takes a
+`requireBooks` list for partial texts. The copyright guard matches against
+`copr.htm` with tags stripped, because these three pages only print
+"Public Domain" under the edition title. Each guard pins the two together,
+e.g. `The Isaac Leeser Tanakh (Jewish Bible) Public Domain`.
+
+- **Leeser versification:** compared with the KJV verse keys, only four
+  differ. Joshua 21:36–37 are absent from the Masoretic text, and 1 Sam
+  20:43 and 1 Kgs 22:54 are quirks of the bundled KJV seed. eBible numbers
+  the verses the English way and keeps Leeser's Hebrew number inline in
+  parentheses, e.g. "(51:4)", so notes and highlights land on the right
+  verses.
+- **Noyes, OEB, Rotherham:** their verse keys match the KJV apart from
+  verses the critical Greek text omits (Acts 8:37, 1 John 5:7…). Rotherham
+  parses to 66 books and 31,086 verses. Ps 23 and John 3 read correctly,
+  and his comma-pauses survive.
+- **On hold:** Tyndale NT, the WEB deuterocanon and the Wycliffe portions.
+
 ## 5. Proposed manifest entries (text only, NOT applied)
 
 CLEARED items only. Field shapes follow `LibraryEntry` in `src/library.ts`.

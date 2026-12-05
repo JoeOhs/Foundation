@@ -1398,7 +1398,10 @@ running list of what's done and what's next, not a commitment.
     eBible.org's zipped USFX via `src/ebibleUsfx.ts` (`ebible-usfx` format;
     `ebible.org` added to the HTTP scope), each guarded on a phrase in the
     zip's own `copr.htm`. Webster 1833 added from scrollmapper alongside.
-    The same importer can take the other eBible items in the audit below.
+    Partial texts followed the same day: Leeser Tanakh, Noyes and the Open
+    English Bible (eBible, each with a `requireBooks` list) and Rotherham
+    (scrollmapper). Tyndale NT, WEB deuterocanon and Wycliffe are on hold
+    (see the audit's caveats).
   - *English candidates audit (2026-12-05)* — see `docs/BIBLE-LICENSE-AUDIT-ENGLISH.md`.
   - *Commentaries* — CCEL hosts Matthew Henry (both the Concise and the
     full six-volume Commentary, explicitly marked public domain) and
