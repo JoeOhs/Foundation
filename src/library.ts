@@ -52,6 +52,7 @@ import { NPNF213_TITLE, installNPNF213 } from './npnf213Import';
 import { NPNF214_TITLE, installNPNF214 } from './npnf214Import';
 import { SMITHS_TITLE, installSmiths } from './smithsImport';
 import { EASTON_TITLE, installEaston } from './eastonImport';
+import { ISBE_TITLE, installIsbe } from './isbeImport';
 import { JFB_TITLE, installJfb } from './jfbImport';
 import { CALVIN_TITLE, installCalvinCommentaries } from './calvinCommentariesImport';
 import { CALVIN_INSTITUTES_TITLE, installCalvinInstitutes } from './calvinInstitutesImport';
@@ -1137,6 +1138,23 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       + 'in the study footer\'s Dictionary tab. Built by tools/easton-dictionary/build.mjs, which refuses any '
       + 'module not marked public domain.',
     install: installEaston,
+  },
+  {
+    id: 'isbe_encyclopedia',
+    title: ISBE_TITLE,
+    language: 'en',
+    type: 'reference',
+    category: 'dictionary',
+    license: 'public domain',
+    licenseDetail:
+      'The International Standard Bible Encyclopedia, James Orr (1844–1913), general editor; Howard-Severance, '
+      + 'Chicago, 1915 — public domain. Text from the CrossWire SWORD "ISBE" module v2.2 (DistributionLicense: '
+      + 'Public Domain). Passages sampled against the 1915 scans match the 1915 text, but the module credits '
+      + 'Melvin Grove Kyle as revising editor (a 1929-revision post), so the exact printing is not determined. '
+      + 'Greek and Hebrew appear only in transliteration: the module omits the original script. Not the '
+      + 'Bromiley revision (1979–). 9,349 articles; reads in the study footer\'s Dictionary tab. Built by '
+      + 'tools/isbe-encyclopedia/build.mjs, which refuses any module not marked public domain.',
+    install: installIsbe,
   },
   {
     id: 'jfb_commentary',

@@ -7,7 +7,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { inflateRawSync } from 'node:zlib';
+import { inflateRawSync, inflateSync } from 'node:zlib';
 
 export const REFERENCE_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'public', 'library', 'reference');
 
@@ -67,6 +67,60 @@ export function requirePublicDomain(files, confPath) {
   }
   if (/^CipherKey=/m.test(text)) throw new Error('Module config has a CipherKey; refusing to build an encrypted module.');
   return text;
+}
+
+// SWORD zLD format (verified against the Easton and ISBE module bytes):
+//   .idx  uint32le offset + uint32le size into .dat
+//   .dat  "HEADWORD\r\n" + uint32le block number + uint32le entry number
+//   .zdx  uint32le offset + uint32le size into .zdt
+//   .zdt  zlib blocks; each inflated block is a uint32le count, then count
+//         offset/size pairs, then the entry data (UTF-8, NUL-padded)
+function inflateBlocks(zdx, zdt) {
+  const blocks = [];
+  for (let p = 0; p + 8 <= zdx.length; p += 8) {
+    const off = zdx.readUInt32LE(p);
+    blocks.push(inflateSync(zdt.subarray(off, off + zdx.readUInt32LE(p + 4))));
+  }
+  return blocks;
+}
+
+// Sorts every index record of the zLD module at `base` (zip path without
+// extension) into articles (converted by `toText`), @LINK aliases (raw, for
+// the caller to resolve or reject) and skipped records; throws on any record
+// that cannot be decoded.
+export function parseZLD(files, base, toText) {
+  const get = (ext) => {
+    const f = files.get(`${base}.${ext}`);
+    if (!f) throw new Error(`${base}.${ext} missing from zip`);
+    return f;
+  };
+  const idx = get('idx'), dat = get('dat');
+  const blocks = inflateBlocks(get('zdx'), get('zdt'));
+  const total = idx.length / 8;
+  if (!Number.isInteger(total)) throw new Error(`.idx length ${idx.length} is not a multiple of 8`);
+
+  const articles = [], aliases = [], skipped = [];
+  for (let i = 0; i < total; i++) {
+    const off = idx.readUInt32LE(i * 8), size = idx.readUInt32LE(i * 8 + 4);
+    const rec = dat.subarray(off, off + size);
+    const crlf = rec.indexOf('\r\n');
+    if (crlf < 0 || crlf + 10 !== size) throw new Error(`Index record ${i} is not "key\\r\\n" + block + entry`);
+    const key = rec.toString('utf8', 0, crlf);
+    const b = rec.readUInt32LE(crlf + 2), e = rec.readUInt32LE(crlf + 6);
+    const block = blocks[b];
+    if (!block || e >= block.readUInt32LE(0)) throw new Error(`Index record ${i} (${key}) points past block ${b} entry ${e}`);
+    const eo = block.readUInt32LE(4 + e * 8), es = block.readUInt32LE(8 + e * 8);
+    const raw = block.toString('utf8', eo, eo + es).replace(/\0+$/, '');
+    if (raw.includes('�')) throw new Error(`Index record ${i} (${key}) is not valid UTF-8`);
+
+    if (raw.startsWith('@LINK')) aliases.push({ key, raw });
+    else if (!key.trim() || !raw.trim()) skipped.push({ key, why: 'empty key or body' });
+    else articles.push({ word: key.trim(), text: toText(raw) });
+  }
+  if (articles.length + aliases.length + skipped.length !== total) throw new Error('Index records do not add up');
+  console.log(`Index records: ${total} = ${articles.length} articles + ${aliases.length} aliases + ${skipped.length} skipped`);
+  for (const s of skipped) console.log(`  skipped ${JSON.stringify(s.key)}: ${s.why}`);
+  return { total, articles, aliases, skipped };
 }
 
 // Windows-1252: Buffer's latin1 covers all of it except the 0x80–0x9F block

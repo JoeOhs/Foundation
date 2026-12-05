@@ -115,14 +115,33 @@ running list of what's done and what's next, not a commitment.
   1897, from the CrossWire SWORD "Easton" module v2.0.1
   (`DistributionLicense: Public Domain`, text via CCEL), without the
   illustrations, which the module does not include. Built by
-  `tools/easton-dictionary/build.mjs`; both dictionary builders share
-  `tools/shared/sword.mjs`, and both installers share
+  `tools/easton-dictionary/build.mjs`; the dictionary builders share
+  `tools/shared/sword.mjs`, and the installers share
   `src/dictionaryImport.ts`. Source anomalies: the module is `zLD`
   (compressed), not `RawLD` like Smith's; KADESH and SALMON each have two
   distinct articles under one headword, and both ship; some `osisRef`
   attributes are wrong (entry "A" tags "11" as Gen 1:11 where Rev 1:11 is
   meant), harmless because only the visible reference text ships; there
   are no X headwords.
+  **The International Standard Bible Encyclopedia (1915)** ships as a
+  third, much larger dictionary (9,349 articles, a 22 MB bundle).
+  **Provenance:** James Orr, general editor (Howard-Severance, Chicago,
+  1915), from the CrossWire SWORD "ISBE" module v2.2
+  (`DistributionLicense: Public Domain`), built by
+  `tools/isbe-encyclopedia/build.mjs`. **Edition finding:** the module
+  credits Melvin Grove Kyle as "Revising Editor", a post from the 1929
+  revision, yet every passage sampled against the 1915 volume 1 scans
+  matches the 1915 text; the exact printing is not determined, and the
+  provenance note says so. Both printings are public domain in the US; the
+  Bromiley revision (1979–) is never used. **Source anomalies:** Greek and
+  Hebrew appear only in transliteration (the original script Orr prints is
+  absent throughout); a few transliterations are damaged (`¦`, `ø`, `>`);
+  31 records are headwords with an empty body and are skipped; about 40
+  tables are flattened to one line per row in the source; references use
+  Online Bible abbreviations. To carry an encyclopedia this size, the
+  footer now lists headwords only and fetches the selected article alone,
+  and letter browsing is uncapped (ISBE's A and S each pass 1,000).
+  Installing takes about 15 seconds; uninstalling about a minute.
 - **Footer commentary: Jamieson, Fausset & Brown (1871).** The study
   footer's Commentary tab, shipping **JFB** as a bundled Library work —
   19,442 verse-anchored comments across all 66 books. A new source *type*,
