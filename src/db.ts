@@ -1333,27 +1333,34 @@ export async function findAppendixEntry(
 export interface DictionaryHit {
   id: number;
   word: string;
-  text: string;
 }
 
 // Case-insensitive headword prefix search within one dictionary source.
-// An empty query returns the first entries alphabetically so the footer has
-// something to browse before the user types. LIKE special characters in the
-// query are escaped so "50%" can't wildcard-match.
+// Returns headwords only; the article text is fetched for the selected entry
+// alone (dictionaryArticle), so browsing a large letter stays cheap. A null
+// limit returns every match (letter browsing must reach the last headword).
+// LIKE special characters in the query are escaped so "50%" can't
+// wildcard-match.
 export async function dictionaryLookup(
   sourceId: number,
   query: string,
-  limit = 60,
+  limit: number | null = 60,
 ): Promise<DictionaryHit[]> {
   const db = await ensureDb();
   const escaped = query.trim().replace(/([%_\\])/g, '\\$1');
   return db.select<DictionaryHit[]>(
-    `SELECT e.id AS id, e.position_ref AS word, e.text AS text
+    `SELECT e.id AS id, e.position_ref AS word
      FROM entries e JOIN books b ON b.id = e.book_id
      WHERE b.source_id = ? AND e.position_ref LIKE ? ESCAPE '\\' COLLATE NOCASE
      ORDER BY e.position_ref COLLATE NOCASE LIMIT ?`,
-    [sourceId, `${escaped}%`, limit],
+    [sourceId, `${escaped}%`, limit ?? -1],
   );
+}
+
+export async function dictionaryArticle(entryId: number): Promise<string | null> {
+  const db = await ensureDb();
+  const rows = await db.select<{ text: string }[]>('SELECT text FROM entries WHERE id = ?', [entryId]);
+  return rows[0]?.text ?? null;
 }
 
 export async function sourceCount(): Promise<number> {
