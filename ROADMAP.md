@@ -1393,11 +1393,13 @@ running list of what's done and what's next, not a commitment.
   scrollmapper/bible_databases (ASV, BSB, YLT, Darby, Douay-Rheims
   Challoner, Geneva 1599, JPS 1917 Tanakh — all individually
   license-checked; see `src/library.ts`). Still open:
-  - *World English Bible* — canonical source is eBible.org, which
-    distributes zipped USFX/OSIS rather than raw JSON; needs an unzip step
-    in the importer plus adding `ebible.org` to the HTTP capability scope.
-    (Prefer static dumps over bible-api.com, which is rate-limited and asks
-    not to be bulk-scraped.)
+  - *World English Bible* — **done** 2026-12-05: WEB, WEB British Edition
+    and World Messianic Bible (= Hebrew Names Version) install from
+    eBible.org's zipped USFX via `src/ebibleUsfx.ts` (`ebible-usfx` format;
+    `ebible.org` added to the HTTP scope), each guarded on a phrase in the
+    zip's own `copr.htm`. Webster 1833 added from scrollmapper alongside.
+    The same importer can take the other eBible items in the audit below.
+  - *English candidates audit (2026-12-05)* — see `docs/BIBLE-LICENSE-AUDIT-ENGLISH.md`.
   - *Commentaries* — CCEL hosts Matthew Henry (both the Concise and the
     full six-volume Commentary, explicitly marked public domain) and
     Jamieson-Fausset-Brown in HTML and SWORD-module form. The SWORD route

@@ -1,5 +1,6 @@
 import { fetch as httpFetch } from '@tauri-apps/plugin-http';
 import { insertParsedSource, insertTocEntries } from './db';
+import { ebibleUsfxToParsedSource } from './ebibleUsfx';
 import {
   asChapterTocWork, bibleJsonToParsedSource, scrollmapperJsonToParsedSource,
   type BibleJsonBook, type ScrollmapperJson,
@@ -87,13 +88,17 @@ export interface LibraryEntry {
   // for Bible translations varies a lot by edition/revision.
   licenseDetail: string;
   // bible-json: thiagobodruk/bible shape; scrollmapper-json:
-  // scrollmapper/bible_databases shape. Both hosts are already allowed in
-  // the Rust HTTP capability scope (raw.githubusercontent.com).
-  format: 'bible-json' | 'scrollmapper-json';
+  // scrollmapper/bible_databases shape (both on raw.githubusercontent.com);
+  // ebible-usfx: eBible.org's zipped USFX (ebible.org). Every host must be
+  // in the Rust HTTP capability scope (src-tauri/capabilities/default.json).
+  format: 'bible-json' | 'scrollmapper-json' | 'ebible-usfx';
   url: string;
   // scrollmapper-json only: install just these books (by the file's own
   // names), in this order — the Apocrypha is cut out of the full KJVA.
   books?: string[];
+  // ebible-usfx only: text that must appear in the zip's own copr.htm, so
+  // an upstream swap to a different edition fails the install.
+  expectCopyright?: string;
 }
 
 // Curated manually, not fetched from a remote index (yet — see ROADMAP.md).
@@ -235,6 +240,57 @@ export const LIBRARY_MANIFEST: LibraryEntry[] = [
     format: 'scrollmapper-json',
     url: 'https://raw.githubusercontent.com/scrollmapper/bible_databases/master/formats/json/JPS.json',
   },
+  {
+    id: 'en_webster',
+    title: 'Webster Bible (1833)',
+    language: 'en',
+    type: 'bible',
+    category: 'bible',
+    license: 'public domain',
+    licenseDetail: 'Noah Webster’s 1833 amended King James text (New Haven: Durrie & Peck); Webster died 1843 — public domain.',
+    format: 'scrollmapper-json',
+    url: 'https://raw.githubusercontent.com/scrollmapper/bible_databases/master/formats/json/Webster.json',
+  },
+  // ---- eBible.org (zipped USFX; see docs/BIBLE-LICENSE-AUDIT-ENGLISH.md) ----
+  // The zips also carry the deuterocanon and front matter; only the 66
+  // canonical books are installed. Footnotes, cross-references and Psalm
+  // titles are dropped, as for every other Bible here.
+  {
+    id: 'en_web',
+    title: 'World English Bible',
+    language: 'en',
+    type: 'bible',
+    category: 'bible',
+    license: 'public domain',
+    licenseDetail: 'Dedicated to the public domain by eBible.org. “World English Bible” is a trademark of eBible.org, used here for an unaltered copy of the text.',
+    format: 'ebible-usfx',
+    url: 'https://ebible.org/Scriptures/engwebp_usfx.zip',
+    expectCopyright: 'The World English Bible is in the Public Domain.',
+  },
+  {
+    id: 'en_webbe',
+    title: 'World English Bible (British Edition)',
+    language: 'en',
+    type: 'bible',
+    category: 'bible',
+    license: 'public domain',
+    licenseDetail: 'Dedicated to the public domain by eBible.org. “World English Bible” is a trademark of eBible.org, used here for an unaltered copy of the text.',
+    format: 'ebible-usfx',
+    url: 'https://ebible.org/Scriptures/engwebpb_usfx.zip',
+    expectCopyright: 'The World English Bible British Edition is not copyrighted. It is in the Public Domain.',
+  },
+  {
+    id: 'en_wmb',
+    title: 'World Messianic Bible (Hebrew Names Version)',
+    language: 'en',
+    type: 'bible',
+    category: 'bible',
+    license: 'public domain',
+    licenseDetail: 'Dedicated to the public domain by eBible.org. “World Messianic Bible” is a trademark, used here for an unaltered copy of the text.',
+    format: 'ebible-usfx',
+    url: 'https://ebible.org/Scriptures/engwmb_usfx.zip',
+    expectCopyright: 'The World Messianic Bible is in the Public Domain.',
+  },
   // ---- extra-biblical ----
   // `type: 'extra-biblical'`, installed as a freeform work with a chapter
   // TOC (see asChapterTocWork): own pane, entry-anchored marks. That
@@ -319,6 +375,10 @@ export async function downloadAndInstall(
     // Bibles are read in a navigable pane; anything else downloaded here
     // reads as its own work with a chapter TOC.
     if (entry.type !== 'bible') parsed = asChapterTocWork(parsed);
+  } else if (entry.format === 'ebible-usfx') {
+    if (!entry.expectCopyright) throw new Error(`${entry.id}: ebible-usfx entries need expectCopyright`);
+    const zip = new Uint8Array(await res.arrayBuffer());
+    parsed = ebibleUsfxToParsedSource(zip, entry.title, entry.expectCopyright);
   } else {
     const data: BibleJsonBook[] = await res.json();
     parsed = bibleJsonToParsedSource(data, entry.title);
