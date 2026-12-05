@@ -1,0 +1,129 @@
+// Helpers shared by the CrossWire SWORD module builders
+// (smiths-dictionary, easton-dictionary): download/cache, a minimal zip
+// reader, the public-domain license gate, text cleanup and the letter-grouped
+// bundle writer. Format-specific index parsing stays in each build script.
+
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { inflateRawSync } from 'node:zlib';
+
+export const REFERENCE_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'public', 'library', 'reference');
+
+export async function fetchZip(url, cachedPath, refetch) {
+  if (!refetch && existsSync(cachedPath)) return readFile(cachedPath);
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`Download failed: HTTP ${res.status} for ${url}`);
+  const buf = Buffer.from(await res.arrayBuffer());
+  await mkdir(dirname(cachedPath), { recursive: true });
+  await writeFile(cachedPath, buf);
+  return buf;
+}
+
+// Minimal zip reader: walk the central directory (found via the end-of-
+// central-directory record) and inflate each file. Enough for CrossWire's
+// plain deflate/store zips; anything fancier fails loudly.
+export function unzip(buf) {
+  let eocd = -1;
+  for (let i = buf.length - 22; i >= 0; i--) {
+    if (buf.readUInt32LE(i) === 0x06054b50) { eocd = i; break; }
+  }
+  if (eocd < 0) throw new Error('Not a zip file (no end-of-central-directory record)');
+  const count = buf.readUInt16LE(eocd + 10);
+  let p = buf.readUInt32LE(eocd + 16);
+  const files = new Map();
+  for (let i = 0; i < count; i++) {
+    if (buf.readUInt32LE(p) !== 0x02014b50) throw new Error('Corrupt zip central directory');
+    const method = buf.readUInt16LE(p + 10);
+    const csize = buf.readUInt32LE(p + 20);
+    const nlen = buf.readUInt16LE(p + 28);
+    const elen = buf.readUInt16LE(p + 30);
+    const clen = buf.readUInt16LE(p + 32);
+    const lho = buf.readUInt32LE(p + 42);
+    const name = buf.toString('latin1', p + 46, p + 46 + nlen);
+    // local header: skip its own (possibly different-length) name+extra
+    const lnlen = buf.readUInt16LE(lho + 26);
+    const lelen = buf.readUInt16LE(lho + 28);
+    const start = lho + 30 + lnlen + lelen;
+    const raw = buf.subarray(start, start + csize);
+    if (method === 0) files.set(name, Buffer.from(raw));
+    else if (method === 8) files.set(name, inflateRawSync(raw));
+    else throw new Error(`Unsupported zip compression method ${method} for ${name}`);
+    p += 46 + nlen + elen + clen;
+  }
+  return files;
+}
+
+// Refuses to build anything whose module config is not public domain or
+// that ships a cipher key (an encrypted, i.e. licensed, module).
+export function requirePublicDomain(files, confPath) {
+  const conf = files.get(confPath);
+  if (!conf) throw new Error(`Module config ${confPath} missing from zip`);
+  const text = conf.toString('latin1');
+  if (!/^DistributionLicense=Public Domain\r?$/m.test(text)) {
+    throw new Error('Module config does not declare DistributionLicense=Public Domain. '
+      + 'Refusing to build: only the public-domain text may ship.');
+  }
+  if (/^CipherKey=/m.test(text)) throw new Error('Module config has a CipherKey; refusing to build an encrypted module.');
+  return text;
+}
+
+// Windows-1252: Buffer's latin1 covers all of it except the 0x80–0x9F block
+// (curly quotes, dashes) which cp1252 remaps.
+const CP1252 = {
+  0x80: '€', 0x82: '‚', 0x83: 'ƒ', 0x84: '„', 0x85: '…', 0x86: '†', 0x87: '‡',
+  0x88: 'ˆ', 0x89: '‰', 0x8a: 'Š', 0x8b: '‹', 0x8c: 'Œ', 0x8e: 'Ž', 0x91: '‘',
+  0x92: '’', 0x93: '“', 0x94: '”', 0x95: '•', 0x96: '–', 0x97: '—', 0x98: '˜',
+  0x99: '™', 0x9a: 'š', 0x9b: '›', 0x9c: 'œ', 0x9e: 'ž', 0x9f: 'Ÿ',
+};
+export function decode1252(buf) {
+  let out = '';
+  for (const b of buf) out += b >= 0x80 && b <= 0x9f ? (CP1252[b] ?? '') : String.fromCharCode(b);
+  return out;
+}
+
+// Final pass after a format's tags are stripped: decode the basic entities
+// and normalize whitespace, keeping blank lines as paragraph breaks.
+export function finishText(s) {
+  return s
+    .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&nbsp;/g, ' ')
+    .replace(/[ \t]+/g, ' ')
+    .replace(/ ?\n ?/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
+// Fails the build if any markup or entity survived into the shipped text.
+export function assertClean(entries) {
+  for (const [what, re] of [['markup', /<[a-zA-Z/][^>]*>/], ['entities', /&#?[a-zA-Z0-9]+;/]]) {
+    const bad = entries.filter((e) => re.test(e.text) || re.test(e.word));
+    if (bad.length > 0) {
+      console.error(`${what} left in:`, bad.slice(0, 5).map((e) => e.word));
+      throw new Error(`${bad.length} entries still contain ${what}; refusing to ship.`);
+    }
+  }
+}
+
+// Groups entries by initial letter (the source's books) and returns the
+// bundle JSON string in the shape the app's dictionary importer reads.
+export function bundleJson(metadata, entries) {
+  const byLetter = new Map();
+  for (const e of entries) {
+    const letter = /^[A-Z]/i.test(e.word) ? e.word[0].toUpperCase() : '#';
+    if (!byLetter.has(letter)) byLetter.set(letter, []);
+    byLetter.get(letter).push(e);
+  }
+  const letters = [...byLetter.entries()]
+    .sort((a, b) => a[0].localeCompare(b[0]))
+    .map(([letter, es]) => ({ letter, entries: es }));
+  return { json: JSON.stringify({ metadata, letters }), letters };
+}
+
+export async function writeBundle(fileName, json, letters, count) {
+  await mkdir(REFERENCE_DIR, { recursive: true });
+  await writeFile(join(REFERENCE_DIR, fileName), json);
+  console.log(`Wrote ${count} entries across ${letters.length} letters (${(json.length / 1024 / 1024).toFixed(1)} MB)`);
+  for (const l of letters) console.log(`  ${l.letter}: ${l.entries.length}`);
+}

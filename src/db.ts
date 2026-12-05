@@ -1329,7 +1329,7 @@ export async function findAppendixEntry(
 }
 
 // A dictionary article for the study footer: the headword lives in
-// position_ref (see smithsImport.ts), so lookup is a prefix match on it.
+// position_ref (see dictionaryImport.ts), so lookup is a prefix match on it.
 export interface DictionaryHit {
   id: number;
   word: string;

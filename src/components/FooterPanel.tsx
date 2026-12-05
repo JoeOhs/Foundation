@@ -263,6 +263,15 @@ export default function FooterPanel({
   ) : (
     <div className="footer-split">
       <div className="footer-controls">
+        <select
+          aria-label="Dictionary"
+          value={dictionaryId ?? ''}
+          onChange={(e) => setDictionaryId(Number(e.target.value))}
+        >
+          {dictionaries.map((d) => (
+            <option key={d.id} value={d.id}>{d.title}</option>
+          ))}
+        </select>
         <input
           type="search"
           placeholder="Look up a word…"
@@ -280,16 +289,6 @@ export default function FooterPanel({
             </button>
           ))}
         </div>
-        {dictionaries.length > 1 && (
-          <select
-            value={dictionaryId ?? ''}
-            onChange={(e) => setDictionaryId(Number(e.target.value))}
-          >
-            {dictionaries.map((d) => (
-              <option key={d.id} value={d.id}>{d.title}</option>
-            ))}
-          </select>
-        )}
       </div>
       {(hits.length > 0 || error || query.trim() || letter) && (
         <div className="footer-results">

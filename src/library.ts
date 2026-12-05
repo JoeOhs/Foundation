@@ -51,6 +51,7 @@ import { NPNF212_TITLE, installNPNF212 } from './npnf212Import';
 import { NPNF213_TITLE, installNPNF213 } from './npnf213Import';
 import { NPNF214_TITLE, installNPNF214 } from './npnf214Import';
 import { SMITHS_TITLE, installSmiths } from './smithsImport';
+import { EASTON_TITLE, installEaston } from './eastonImport';
 import { JFB_TITLE, installJfb } from './jfbImport';
 import { CALVIN_TITLE, installCalvinCommentaries } from './calvinCommentariesImport';
 import { CALVIN_INSTITUTES_TITLE, installCalvinInstitutes } from './calvinInstitutesImport';
@@ -1121,6 +1122,21 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       + 'volume of four. ~4,600 headword articles; reads in the study footer\'s Dictionary tab, not in a '
       + 'pane. Built by tools/smiths-dictionary/build.mjs, which refuses any module not marked public domain.',
     install: installSmiths,
+  },
+  {
+    id: 'easton_dictionary',
+    title: EASTON_TITLE,
+    language: 'en',
+    type: 'reference',
+    category: 'dictionary',
+    license: 'public domain',
+    licenseDetail:
+      'M. G. Easton (1823–1894), Illustrated Bible Dictionary, 3rd ed., Thomas Nelson, 1897 — public domain. '
+      + 'Text from the CrossWire SWORD "Easton" module v2.0.1 (DistributionLicense: Public Domain; text via '
+      + 'CCEL), without the illustrations, which the module does not include. 3,963 headword articles; reads '
+      + 'in the study footer\'s Dictionary tab. Built by tools/easton-dictionary/build.mjs, which refuses any '
+      + 'module not marked public domain.',
+    install: installEaston,
   },
   {
     id: 'jfb_commentary',

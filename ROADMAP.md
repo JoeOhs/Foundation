@@ -107,7 +107,22 @@ running list of what's done and what's next, not a commitment.
   the four-volume unabridged edition. Built by
   `tools/smiths-dictionary/build.mjs` (standalone, run outside the app), which
   refuses any module not marked public domain and fails the build if any
-  markup or fewer than ~4,000 entries survive parsing.
+  markup or fewer than 2,000 entries (of 4,639) survive parsing.
+  **Easton's Bible Dictionary (1897)** ships beside it as a second bundled
+  dictionary (3,963 articles), and the Dictionary tab's picker, always
+  visible above the search box, switches between them. **Provenance:**
+  M. G. Easton, *Illustrated Bible Dictionary*, 3rd ed., Thomas Nelson,
+  1897, from the CrossWire SWORD "Easton" module v2.0.1
+  (`DistributionLicense: Public Domain`, text via CCEL), without the
+  illustrations, which the module does not include. Built by
+  `tools/easton-dictionary/build.mjs`; both dictionary builders share
+  `tools/shared/sword.mjs`, and both installers share
+  `src/dictionaryImport.ts`. Source anomalies: the module is `zLD`
+  (compressed), not `RawLD` like Smith's; KADESH and SALMON each have two
+  distinct articles under one headword, and both ship; some `osisRef`
+  attributes are wrong (entry "A" tags "11" as Gen 1:11 where Rev 1:11 is
+  meant), harmless because only the visible reference text ships; there
+  are no X headwords.
 - **Footer commentary: Jamieson, Fausset & Brown (1871).** The study
   footer's Commentary tab, shipping **JFB** as a bundled Library work —
   19,442 verse-anchored comments across all 66 books. A new source *type*,
@@ -1335,6 +1350,11 @@ running list of what's done and what's next, not a commitment.
 
 ## Near-term
 
+- **Remember the selected dictionary.** The footer's Dictionary picker
+  defaults to the installed dictionary with the lowest source id and does
+  not persist the choice. Reinstalling Smith's gives it a new id, which can
+  make Easton's the default. Persist the picked dictionary (by title, so a
+  reinstall keeps it) alongside the footer's other saved state.
 - **Remote-fetched manifest.** The library list is currently bundled with the
   app (`LIBRARY_MANIFEST` in `src/library.ts`), so adding a translation means
   shipping a new build. Once the project has a public repo, move the
