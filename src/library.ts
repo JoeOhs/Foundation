@@ -338,6 +338,18 @@ export const LIBRARY_MANIFEST: LibraryEntry[] = [
     requireBooks: [...CANONICAL_BOOKS.slice(17, 39), ...NT],
   },
   {
+    id: 'en_rv',
+    title: 'English Revised Version (1885)',
+    language: 'en',
+    type: 'bible',
+    category: 'bible',
+    license: 'public domain',
+    licenseDetail: 'The British Revised Version (NT 1881, OT 1885), distinct from the American Standard Version. Not covered by the Crown’s perpetual right, which the House of Commons Library limits to the Authorised Version; its ordinary UK copyright, bought from the revisers by the Oxford and Cambridge presses, ended 31 Dec 2003 (last reviser, A. H. Sayce, died 1933). Public domain in the US.',
+    format: 'ebible-usfx',
+    url: 'https://ebible.org/Scriptures/eng-rv_usfx.zip',
+    expectCopyright: 'The Revised Version of the Holy Bible (1895) with Apocrypha Public Domain',
+  },
+  {
     id: 'en_oeb',
     title: 'Open English Bible (NT, Psalms and selected OT)',
     language: 'en',

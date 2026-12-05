@@ -1400,7 +1400,8 @@ running list of what's done and what's next, not a commitment.
     zip's own `copr.htm`. Webster 1833 added from scrollmapper alongside.
     Partial texts followed the same day: Leeser Tanakh, Noyes and the Open
     English Bible (eBible, each with a `requireBooks` list) and Rotherham
-    (scrollmapper). Tyndale NT and the WEB deuterocanon are on hold. The
+    (scrollmapper). The English Revised Version (eBible) followed after
+    the §3.6a follow-up. Tyndale NT and the WEB deuterocanon are on hold. The
     AKJV and Wycliffe (full and portions) were rejected on 2026-12-05 as
     not worth the residual licence risk (audit §3.12).
   - *English candidates audit (2026-12-05)* — see `docs/BIBLE-LICENSE-AUDIT-ENGLISH.md`.

@@ -26,7 +26,7 @@ Douay-Rheims (Challoner), Geneva 1599, JPS 1917, KJV Apocrypha.
 | Leeser Tanakh 1853 | **CLEARED-WITH-CAVEAT** (OT only; Psalm titles inside v1) | eBible.org `englee_usfx.zip` | zipped USFX | row `englee`: `Copyright` = `public domain`, `sourceDate` = `2019-10-25` |
 | Noyes 1869 (Job–Malachi + NT) | **CLEARED-WITH-CAVEAT** (22 OT books only) | eBible.org `engnoy_usfx.zip` | zipped USFX | row `engnoy`: `OTbooks` = `22`, `NTbooks` = `27`, `Copyright` = `public domain` |
 | Tyndale NT (1534) | **CLEARED-WITH-CAVEAT** (NT only, original spelling) | eBible.org `engtnt_usfx.zip` | zipped USFX | row `engtnt`: `NTbooks` = `27`, `OTbooks` = `0`, `Copyright` = `public domain` |
-| English Revised Version (1881/1885, eBible "1895 with Apocrypha") | **UNVERIFIED** (life+70 for the reviser committee not established) | eBible.org `eng-rv_usfx.zip` | zipped USFX | row `eng-rv`: `title` = `Revised Version with Apocrypha (1895)` |
+| English Revised Version (1881/1885, eBible "1895 with Apocrypha") | **CLEARED** (follow-up §3.6a: not under the Crown prerogative; last known reviser died 1933) | eBible.org `eng-rv_usfx.zip` | zipped USFX | `copr.htm`: `The Revised Version of the Holy Bible (1895) with Apocrypha Public Domain` |
 | Wycliffe (full, c.1395) | **REJECT** (maintainer decision 2026-12-05: not worth the residual risk; unlicensed transcription chain — see §3.12) | CrossWire / scrollmapper `Wycliffe.json` | scrollmapper-json | — |
 | Wycliffe portions (Pentateuch + Gospels) | **REJECT** (maintainer decision 2026-12-05: not worth the residual risk; same Fedosov transcription as the full text — see §3.12) | eBible.org `engWycliffe` | zipped USFX | row `engWycliffe`: `OTbooks` = `5`, `NTbooks` = `4` |
 | American King James Version | **REJECT** (maintainer decision 2026-12-05: not worth the residual risk; unexplained CrossWire "Copyrighted" label, no clean source, low value — see §3.12) | BibleCorps GitHub (`p.sfm/`) | USFM (no importer) | front matter `Public Domain on November 8, 1999` |
@@ -239,6 +239,102 @@ ASV (1901), which differs e.g. in "Jehovah" vs "the LORD".
   UK position once it's established.
 - No CrossWire/scrollmapper module, so this is eBible-only.
 - **Verdict: UNVERIFIED** (life+70/UK basis).
+
+### 3.6a Follow-up: UK status and the reviser roster (2026-12-05)
+
+All sources fetched 2026-12-05.
+
+**1. The Crown prerogative covers only the KJV.** The House of Commons
+Library briefing *The royal prerogative and ministerial advice* (CBP-9877,
+1 Aug 2025,
+<https://researchbriefings.files.parliament.uk/documents/CBP-9877/CBP-9877.pdf>)
+lists the prerogative as the "Sole right of printing or licensing the
+printing of the Authorised Version of the Bible, the Book of Common Prayer,
+state papers and Acts of Parliament". The King's Printer and the Oxford and
+Cambridge letters patent are described the same way, for the Authorised
+Version only. The RV is not mentioned. So the KJV's perpetual UK exception
+does **not** carry over to the RV.
+
+**2. The RV was ordinary copyright, bought from the revisers.** Philip
+Schaff, president of the American committee, in *A Companion to the Greek
+Testament and the English Version* (Harper, 1883,
+<https://archive.org/download/companiontogreek00scha/companiontogreek00scha_djvu.txt>),
+pp. 399–402:
+- The University Presses "had acquired from the British Revisers the sole
+  right of publication, in consideration of paying all their expenses".
+- The American revisers agreed "to abandon the plan of legal protection".
+- "as to copyright, [the RV] stands precisely on the same footing with the
+  Authorized Version: it is protected by law in England, it is free in
+  America."
+
+"Same footing" describes the practical outcome (protected in England, free
+in the US). The legal basis differed: the KJV is protected by prerogative,
+the RV by copyright the revisers assigned to the Presses. A copyright held
+by assignment still runs on its authors' lives, so the right UK test is
+**70 years from the death of the last surviving reviser** (the
+joint-authorship rule).
+
+**3. The roster and the last death.** Schaff's Appendix III ("List of
+Revisers", pp. 571–577) is described there as "the most complete list ever
+published". It names all 101 people who took part up to April 1883: 37
+British and 15 American on the Old Testament, 30 British and 19 American on
+the New. The 1894 Apocrypha revisers are left out on purpose, because the
+app installs only the 66 canonical books. Death dates come from Schaff
+where he gives them, otherwise from Wikidata (`wbgetentities`, matched on
+name, birth year and description), otherwise from Wikipedia.
+
+| Latest deaths | Born | Died | Source |
+|---|---|---|---|
+| **Archibald Henry Sayce** (OT) | 1845/46 | **4 Feb 1933** | Wikidata Q716584 |
+| William Fairfield Warren (NT, US) | 1833 | 7 Dec 1929 | Wikidata Q8008913. Schaff: "found it impossible to attend, and resigned", so he contributed no text. |
+| Timothy Dwight V (NT, US) | 1828 | 26 May 1916 | Wikidata Q2435166 |
+| Matthew Brown Riddle (NT, US) | 1836 | 1 Sep 1916 | Wikidata Q12067269 |
+| Thomas Kelly Cheyne (OT) | 1841 | 16 Feb 1915 | Wikidata Q5607653 |
+
+Every other reviser whose death I found died by 1914.
+
+**Not resolved:**
+- Charles John Elliott and Frederick William Gotch: no birth or death year
+  found.
+- William Gibson Humphry (b. 1815), Robert Scott (b. 1811), Howard Osgood
+  (b. 1831), Joseph Packard (b. 1812) and John De Witt (b. 1821): death
+  years not found, birth years per Schaff.
+
+None of these changes the result, and the bound is from Schaff's own data,
+not a guess:
+- For the five with birth years, dying after 1955 would mean living to at
+  least 124.
+- Elliott was a vicar and Gotch the principal of a college when they were
+  appointed in 1870, so both were adults by then. Dying after 1955 would
+  mean living past 100 and being active on the committee 85 years earlier.
+
+**4. Result.**
+- **UK, life+70:** on the strictest test (the last-surviving reviser),
+  copyright ended 70 years after the end of 1933, i.e. on 31 Dec 2003.
+- **US:** published 1881/1885, so it passes.
+- **eBible:** its `eng-rv` copyright page says "This work is in the Public
+  Domain".
+- **Wikipedia's RV article** ("out of copyright worldwide") agrees, though
+  it gives no source.
+- I did not check whether Oxford or Cambridge still assert any right to the
+  RV today.
+
+**5. Fit.** eBible's `eng-rv` parses with the existing `ebible-usfx`
+importer to 66 books and 31,086 verses, with no leftover markup. Its verse
+keys match the KJV except for verses the critical text omits (Acts 8:37,
+Matt 17:21…) and the bundled KJV's own quirks. That's the same pattern as
+Rotherham. The RV's supplied words (`<add>`) are kept as plain text, and the
+Apocrypha in the zip is skipped. Spot checks:
+- Gen 1:2: "And the earth was waste and void".
+- Ps 23:1: "The LORD is my shepherd; I shall not want."
+- 1 John 5:7 has the RV reading, without the KJV's Trinitarian addition.
+
+**Verdict: CLEARED.** Proposed guard: `expectCopyright` =
+`The Revised Version of the Holy Bible (1895) with Apocrypha Public Domain`
+(from the zip’s own `copr.htm`, matched with tags stripped).
+
+**Implemented 2026-12-05** as `en_rv` in `src/library.ts` (`ebible-usfx`,
+default 66-book `requireBooks`).
 
 ### 3.7 Rotherham's Emphasised Bible
 
@@ -556,9 +652,10 @@ CLEARED items only. Field shapes follow `LibraryEntry` in `src/library.ts`.
    not unzip a USFX archive, so I don't know whether the copyright text ships
    inside it. Decide whether the build script asserts against the CSV, the
    zip, or both.
-4. **English Revised Version, UK/life+70.** Who owns the RV in the UK
-   (University Presses vs Crown), and the last reviser's death year. Needs a
-   documented source before it can clear.
+4. **English Revised Version, UK/life+70.** Resolved in §3.6a: the RV is
+   ordinary copyright the University Presses bought from the revisers, not
+   the Crown prerogative, and the last known reviser died in 1933. Now
+   CLEARED.
 5. **Decided 2026-12-05: reject Wycliffe (full and portions).** Wycliffe BY-SA vs PD. Followed up in §3.12. The two labels have
    different scopes, so they don't contradict each other. What's left is a
    transcription chain with no stated licence (Fedosov → Wesley Center).
