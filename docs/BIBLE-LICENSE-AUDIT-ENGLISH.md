@@ -27,9 +27,9 @@ Douay-Rheims (Challoner), Geneva 1599, JPS 1917, KJV Apocrypha.
 | Noyes 1869 (Job–Malachi + NT) | **CLEARED-WITH-CAVEAT** (22 OT books only) | eBible.org `engnoy_usfx.zip` | zipped USFX | row `engnoy`: `OTbooks` = `22`, `NTbooks` = `27`, `Copyright` = `public domain` |
 | Tyndale NT (1534) | **CLEARED-WITH-CAVEAT** (NT only, original spelling) | eBible.org `engtnt_usfx.zip` | zipped USFX | row `engtnt`: `NTbooks` = `27`, `OTbooks` = `0`, `Copyright` = `public domain` |
 | English Revised Version (1881/1885, eBible "1895 with Apocrypha") | **UNVERIFIED** (life+70 for the reviser committee not established) | eBible.org `eng-rv_usfx.zip` | zipped USFX | row `eng-rv`: `title` = `Revised Version with Apocrypha (1895)` |
-| Wycliffe (full, c.1395) | **NEEDS-SIGN-OFF** (CrossWire module is CC BY-SA 4.0) | CrossWire / scrollmapper `Wycliffe.json` | scrollmapper-json | — |
-| Wycliffe portions (Pentateuch + Gospels) | **CLEARED-WITH-CAVEAT** (9 books only, Middle English) | eBible.org `engWycliffe` | zipped USFX | row `engWycliffe`: `OTbooks` = `5`, `NTbooks` = `4` |
-| American King James Version | **NEEDS-SIGN-OFF** (license conflict) | — | — | — |
+| Wycliffe (full, c.1395) | **REJECT** (maintainer decision 2026-12-05: not worth the residual risk; unlicensed transcription chain — see §3.12) | CrossWire / scrollmapper `Wycliffe.json` | scrollmapper-json | — |
+| Wycliffe portions (Pentateuch + Gospels) | **REJECT** (maintainer decision 2026-12-05: not worth the residual risk; same Fedosov transcription as the full text — see §3.12) | eBible.org `engWycliffe` | zipped USFX | row `engWycliffe`: `OTbooks` = `5`, `NTbooks` = `4` |
+| American King James Version | **REJECT** (maintainer decision 2026-12-05: not worth the residual risk; unexplained CrossWire "Copyrighted" label, no clean source, low value — see §3.12) | BibleCorps GitHub (`p.sfm/`) | USFM (no importer) | front matter `Public Domain on November 8, 1999` |
 | Smith's Literal Translation / Julia Smith 1876 | **REJECT** (no structured PD source found) | — | — | — |
 | Ferrar Fenton | **REJECT** (no structured source; 1922 edition UNVERIFIED) | — | — | — |
 | Coverdale 1535 | **REJECT** (no structured source in priority list) | — | — | — |
@@ -340,6 +340,99 @@ needs checking). Tyndale NT (eBible) — **CLEARED-WITH-CAVEAT** (NT only,
 original spelling, 1534 vs 1526 identity noted). Coverdale, Great, Bishops' —
 **REJECT** (no trustworthy structured source).
 
+### 3.12 Follow-up: are the AKJV and Wycliffe conflicts real? (2026-12-05)
+
+**Maintainer decision, 2026-12-05: both are rejected.** The licence
+conflicts turned out not to be real, but the AKJV still has an unexplained
+"Copyrighted" label on its only usable source, and the Wycliffe text comes
+through a transcription chain with no stated licence. Neither is worth the
+risk for the little they'd add. Don't re-propose either without new
+evidence. The verdicts below record the reasoning as it stood before the
+decision.
+
+All sources fetched 2026-12-05.
+
+#### AKJV: not a real conflict. Every statement from the rights holder says public domain.
+
+| Source | What it says |
+|---|---|
+| CrossWire `akjv.conf`, `About` field | Engelbrite's own words: "I am hereby putting the American King James version of the Bible into the public domain on November 8, 1999", plus "You may use it in any manner you wish: copy it, sell it, modify it". |
+| Same file, `DistributionLicense` | `Copyrighted; Free non-commercial distribution` |
+| CrossWire's build script (<https://gitlab.com/crosswire-bible-society/akjv>, `akjv2mod.sh`, commits 2023-10-31 and 2023-12-24) | Hardcodes that same field next to the same PD `About` text. The project README is GitLab's unedited template. No reason for the field is given anywhere. |
+| CrossWire tracker (REST search for "AKJV", 5 issues) | MOD-182 is a typo report. MOD-354 says the module was "sent by original Author Michael Peter (Stone) Engelbrite". No issue discusses the licence. |
+| Current upstream, BibleCorps GitHub (`ENG-B-AKJV2018-pd-PSFM`, front matter `ENG[B]AKJV2018[PD]00-FRT.p.sfm`, `\rem Version 2023.1223`) | `\id FRT … Public Domain on November 8, 1999`. It repeats the 1999 dedication word for word, adds "You can’t copyright it or prevent others from using it", and lists revisions from 2009 to 2018 by the same author. Every one of the 68 source files is named `…[PD]…`. The repo has no LICENSE file, and the README makes no licence statement. |
+| Internet Archive `americankingjamesversion` (creator Engelbrite) | Tagged with the Public Domain Mark 1.0. A third party uploaded it in 2023, so this is weak supporting evidence only. |
+| Internet Archive `eng-b-akjv-2020-print-text` | 2020 print edition. No licence field. |
+| americankingjamesversion.com, akjv.org | Not reachable (connection failed). |
+
+**Conclusion.** The only "Copyrighted" claim is a distributor metadata field.
+Nothing backs it up, and it contradicts the `About` text in the same file.
+Everything from the rights holder, up to the 2023 revision, says public
+domain, and the dedication includes a permissive fallback ("use it in any
+manner you wish"). I could not find out *why* CrossWire set the field. A
+plausible but **unverified** guess is that it's a conservative default for a
+module sent in by its author.
+
+**Remaining caveats**
+- Two named helpers, Tye Rausch and Eve Engelbrite, made no dedication of
+  their own. The dedication is made by Michael Peter Engelbrite alone.
+- Source: scrollmapper `AKJV.json` is built from the CrossWire module, so it
+  carries the contested label. A clean route would read the BibleCorps USFM
+  directly, which needs a USFM importer we don't have.
+- Value: a word-for-word vocabulary update of the KJV adds little next to
+  KJV + WEB + Webster.
+
+**Verdict stays NEEDS-SIGN-OFF**, but now for source and value reasons, not
+for the licence.
+
+#### Wycliffe: not a contradiction. The two labels cover different things.
+
+The full chain, from CrossWire's `wycliffe.conf` `About` field and the
+Wikisource talk page (<https://en.wikisource.org/wiki/Talk:Bible_(Wycliffe)>):
+
+1. **The Middle English text** (Later Version, c.1395). Public domain by age.
+   Wikisource's work page carries the template "is in the public domain
+   worldwide" and the category `PD-old`.
+2. **Sergej Fedosov's transcription** on his Slavic Bible site (now
+   defunct; snapshots from 2001 to 2010). It replaced the letter yogh with
+   "y", added verse numbers (medieval manuscripts have none), and included
+   299 inline notes for the Pentateuch and Gospels. **I found no licence
+   statement for it.**
+3. **Wesley Center Online.** The Wycliffe page is gone (my guessed URL
+   returned 404). The site only has a general footer, "Copyright ©
+   1993-2016 … All Rights Reserved", and I couldn't tell whether it was
+   meant to cover the PD texts it hosted.
+4. **Wikisource.** Its policy says "Unless otherwise noted, all user
+   contributions … are released under … CC BY-SA 4.0", and the Wycliffe
+   page *is* otherwise noted, as public domain. The talk page records that
+   the 299 notes were copied in from Fedosov in 2017 (by David Haslam), not
+   written by Wikisource editors.
+5. **CrossWire `Wycliffe` v2.x (2017).** Built from Wikisource. Its `About`
+   field says "The text is available under the Creative Commons
+   Attribution-ShareAlike License", which is Wikisource's site-wide footer
+   wording. Its `DistributionLicense` was set to match.
+6. **eBible `engWycliffe`.** Nine books: GEN, EXO, LEV, NUM, DEU, MAT, MRK,
+   LUK, JHN (confirmed in the zip, 2026-12-05). `copr.htm` says "Public
+   Domain". The book set matches CrossWire's v1.0 (2002), which came
+   straight from Fedosov, not through Wikisource.
+
+**Conclusion.** CrossWire's CC BY-SA applies Wikisource's site-wide default
+to a page that Wikisource itself marks as public domain. eBible's "public
+domain" describes the same medieval text. The two labels don't actually
+disagree about the text. The real open point sits earlier in the chain:
+Fedosov's transcription and the Wesley Center copy have no stated licence.
+In the US, a faithful transcription of a public-domain text generally gets
+no new copyright, but that is a legal judgement for you to make, and other
+countries may treat it differently. Fedosov's verse numbering and the
+inline notes are the parts with any claim to new authorship.
+
+**Verdict.** Full Wycliffe stays **NEEDS-SIGN-OFF**, now because of the
+transcription chain, not the BY-SA label. The eBible portions have the same
+Fedosov origin, so they carry the same residual question. Their PD label is
+only cleaner in that it doesn't pass through Wikisource. The value problems
+are unchanged: 9 books, Middle English spelling, and Vulgate-origin
+versification.
+
 ## 4. Recommended order (CLEARED / CLEARED-WITH-CAVEAT)
 
 1. **Webster 1833.** Uses the existing `scrollmapper-json` path, no new host. Easiest.
@@ -353,8 +446,6 @@ original spelling, 1534 vs 1526 identity noted). Coverdale, Great, Bishops' —
    5. Noyes (`engnoy`), partial OT
    6. Open English Bible (`engoebus`), partial OT, moving text
    7. Tyndale NT (`engtnt`)
-   8. Wycliffe portions (`engWycliffe`), only if a 9-book Middle English text is
-      wanted
 4. WEB with Deuterocanon. DC books would go through the extra-biblical path, like
    the KJV Apocrypha.
 
@@ -395,7 +486,8 @@ e.g. `The Isaac Leeser Tanakh (Jewish Bible) Public Domain`.
   verses the critical Greek text omits (Acts 8:37, 1 John 5:7…). Rotherham
   parses to 66 books and 31,086 verses. Ps 23 and John 3 read correctly,
   and his comma-pauses survive.
-- **On hold:** Tyndale NT, the WEB deuterocanon and the Wycliffe portions.
+- **On hold:** Tyndale NT and the WEB deuterocanon. The Wycliffe portions
+  and the AKJV were rejected (see §3.12).
 
 ## 5. Proposed manifest entries (text only, NOT applied)
 
@@ -467,12 +559,15 @@ CLEARED items only. Field shapes follow `LibraryEntry` in `src/library.ts`.
 4. **English Revised Version, UK/life+70.** Who owns the RV in the UK
    (University Presses vs Crown), and the last reviser's death year. Needs a
    documented source before it can clear.
-5. **Wycliffe BY-SA vs PD.** CrossWire licenses its Wikisource-derived module
-   CC BY-SA 4.0. eBible calls its portions PD. Accept only the eBible portions,
-   or skip Wycliffe?
-6. **AKJV.** The compiler's 1999 PD dedication conflicts with CrossWire's
-   "Copyrighted; Free non-commercial distribution". Given the low value-add,
-   suggest dropping it.
+5. **Decided 2026-12-05: reject Wycliffe (full and portions).** Wycliffe BY-SA vs PD. Followed up in §3.12. The two labels have
+   different scopes, so they don't contradict each other. What's left is a
+   transcription chain with no stated licence (Fedosov → Wesley Center).
+   Are you comfortable treating a faithful transcription of a medieval text
+   as public domain?
+6. **Decided 2026-12-05: reject the AKJV.** Followed up in §3.12. The rights holder says public domain
+   everywhere, and CrossWire's "Copyrighted" field has nothing behind it.
+   Still suggest dropping it for low value, unless you want a USFM importer
+   for the BibleCorps source.
 7. **OEB base texts.** CC0 covers OEB's work. Should we independently confirm
    the underlying McFadyen/Kent/Moffatt texts before adding?
 8. **Partial texts.** Is a translation with 9–22 books acceptable in the Bible
