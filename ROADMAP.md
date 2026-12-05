@@ -1405,6 +1405,15 @@ running list of what's done and what's next, not a commitment.
     AKJV and Wycliffe (full and portions) were rejected on 2026-12-05 as
     not worth the residual licence risk (audit §3.12).
   - *English candidates audit (2026-12-05)* — see `docs/BIBLE-LICENSE-AUDIT-ENGLISH.md`.
+  - *Septuagint* — **added** 2026-12-05: Brenton's English Septuagint and
+    the Greek text of his edition, two `bible` entries from eBible read side
+    by side in parallel panes (same LXX verse grid; no word-level alignment).
+    `ebibleUsfx.ts` gained a per-entry `bookMap` for the Greek Esther and
+    Daniel, Esdras B (split into Ezra/Nehemiah) and the deuterocanon. LXX
+    Psalm numbering is kept as printed, as for the DRC. Still open: an
+    LXX↔Hebrew Psalm/Jeremiah mapping table, which would benefit the DRC too;
+    Thomson (rejected for now) and Swete (needs sign-off). See
+    `docs/SEPTUAGINT-AUDIT.md`.
   - *Commentaries* — CCEL hosts Matthew Henry (both the Concise and the
     full six-volume Commentary, explicitly marked public domain) and
     Jamieson-Fausset-Brown in HTML and SWORD-module form. The SWORD route
@@ -2705,6 +2714,7 @@ coordinates still separate cleanly.
   where an older translation in the same language is free), and that check
   is the actual work. In keeping with the note at the top of this file,
   nothing here is a commitment to a particular language or timeline.
+  Septuagint candidates (Brenton, Thomson, Swete, Rahlfs) are audited in docs/SEPTUAGINT-AUDIT.md.
 - Original-language (Greek/Hebrew) tooling — explicitly out of scope for v1,
   may be worth revisiting once the core reading/study experience is solid.
 - A defined, versioned import/export format for notes and freeform texts, so

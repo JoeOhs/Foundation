@@ -1,7 +1,7 @@
 import { fetch as httpFetch } from '@tauri-apps/plugin-http';
 import { insertParsedSource, insertTocEntries } from './db';
 import { CANONICAL_BOOKS } from './bibleMeta';
-import { ebibleUsfxToParsedSource } from './ebibleUsfx';
+import { ebibleUsfxToParsedSource, type UsfxBookMap } from './ebibleUsfx';
 import {
   asChapterTocWork, bibleJsonToParsedSource, scrollmapperJsonToParsedSource,
   type BibleJsonBook, type ScrollmapperJson,
@@ -103,10 +103,26 @@ export interface LibraryEntry {
   // ebible-usfx only: canonical books that must be present (default: all
   // 66). Partial translations list what they have; more installs too.
   requireBooks?: string[];
+  // ebible-usfx only: book codes beyond the 66 to install (see UsfxBookMap).
+  bookMap?: UsfxBookMap;
 }
 
 const OT = CANONICAL_BOOKS.slice(0, 39);
 const NT = CANONICAL_BOOKS.slice(39);
+
+// Brenton's Septuagint, both languages: Greek Esther and Daniel install
+// under the canonical names (the DRC precedent), Esdras B splits into
+// Ezra/Nehemiah, and the deuterocanon is appended in DRC/KJVA naming.
+const BRENTON_BOOK_MAP: UsfxBookMap = {
+  EZR: { split: 10, first: 'Ezra', rest: 'Nehemiah' },
+  ESG: 'Esther', DAG: 'Daniel',
+  TOB: 'Tobit', JDT: 'Judith', WIS: 'Wisdom', SIR: 'Sirach', BAR: 'Baruch',
+  LJE: 'Letter of Jeremiah', SUS: 'Susanna', BEL: 'Bel and the Dragon',
+  '1MA': 'I Maccabees', '2MA': 'II Maccabees', '1ES': 'I Esdras',
+  MAN: 'Prayer of Manasses', '3MA': 'III Maccabees', '4MA': 'IV Maccabees',
+};
+const BRENTON_EXTRA_BOOKS = Object.values(BRENTON_BOOK_MAP)
+  .filter((m): m is string => typeof m === 'string' && !CANONICAL_BOOKS.includes(m));
 
 // Curated manually, not fetched from a remote index (yet — see ROADMAP.md).
 // Every entry here has been individually checked for public-domain status;
@@ -362,6 +378,40 @@ export const LIBRARY_MANIFEST: LibraryEntry[] = [
     expectCopyright: 'The Holy Bible, Open English Bible translation, U. S. spelling edition Public Domain',
     requireBooks: ['Genesis', 'Joshua', 'Ruth', 'Esther', 'Psalms', ...CANONICAL_BOOKS.slice(27, 39), ...NT],
   },
+  // ---- Brenton's Septuagint (see docs/SEPTUAGINT-AUDIT.md) ----
+  // English and Greek ship as two entries, read side by side in parallel
+  // panes: both follow the same LXX verse grid, so they line up verse by
+  // verse (there is no word-level alignment in either file). LXX Psalm
+  // numbering and Jeremiah's LXX order are kept as printed, as the DRC
+  // keeps the Vulgate's; Esdras B is split into Ezra and Nehemiah.
+  {
+    id: 'en_brenton',
+    title: 'Brenton Septuagint (with Apocrypha)',
+    language: 'en',
+    type: 'bible',
+    category: 'bible',
+    license: 'public domain',
+    licenseDetail: 'Sir Lancelot C. L. Brenton’s English translation of the Greek Old Testament (Bagster; first published 1844, with the Apocrypha 1851; eBible’s text follows the 1870 Greek–English edition with documented corrections). Brenton died 1862 — public domain. The Old Testament of the Orthodox Church: Psalms use the Septuagint numbering (Psalm 22 here is “The Lord is my shepherd”, as in the Douay-Rheims), Jeremiah 25–51 follow the Septuagint order, and Esther and Daniel are the longer Greek forms. Includes 1 Esdras, 3–4 Maccabees, the Prayer of Manasses and Psalm 151. Proverbs 30 and 31:1–9 stand inside chapter 24, as in the Septuagint; the Septuagint’s extra verses (e.g. Genesis 31:50, Joshua 24:31) share the number of the verse before them.',
+    format: 'ebible-usfx',
+    url: 'https://ebible.org/Scriptures/eng-Brenton_usfx.zip',
+    expectCopyright: 'Translation of the Greek Septuagint into English by Sir Lancelot Charles Lee Brenton Published in 1851, and now in the Public Domain.',
+    requireBooks: [...OT, ...BRENTON_EXTRA_BOOKS],
+    bookMap: BRENTON_BOOK_MAP,
+  },
+  {
+    id: 'el_brenton',
+    title: 'Septuagint, Greek (Brenton)',
+    language: 'el',
+    type: 'bible',
+    category: 'bible',
+    license: 'public domain',
+    licenseDetail: 'The Greek text printed in Brenton’s Septuagint (the Vatican text, Valpy’s edition; Bagster, 1851). Brenton died 1862 — public domain. Same books and verse numbering as Brenton’s English, for reading side by side. 1 Samuel 17:12–31 is absent from this Greek text, so those verses show in the English only. The transcription has occasional typos.',
+    format: 'ebible-usfx',
+    url: 'https://ebible.org/Scriptures/grcbrent_usfx.zip',
+    expectCopyright: 'The Greek Septuagint with Apocrypha, compiled by Sir Lancelot C. L. Brenton',
+    requireBooks: [...OT, ...BRENTON_EXTRA_BOOKS],
+    bookMap: BRENTON_BOOK_MAP,
+  },
   // ---- extra-biblical ----
   // `type: 'extra-biblical'`, installed as a freeform work with a chapter
   // TOC (see asChapterTocWork): own pane, entry-anchored marks. That
@@ -449,7 +499,7 @@ export async function downloadAndInstall(
   } else if (entry.format === 'ebible-usfx') {
     if (!entry.expectCopyright) throw new Error(`${entry.id}: ebible-usfx entries need expectCopyright`);
     const zip = new Uint8Array(await res.arrayBuffer());
-    parsed = ebibleUsfxToParsedSource(zip, entry.title, entry.expectCopyright, entry.requireBooks);
+    parsed = ebibleUsfxToParsedSource(zip, entry.title, entry.expectCopyright, entry.requireBooks, entry.bookMap);
   } else {
     const data: BibleJsonBook[] = await res.json();
     parsed = bibleJsonToParsedSource(data, entry.title);
