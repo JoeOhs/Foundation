@@ -30,6 +30,7 @@ const CATEGORY_LABELS: { category: SourceCategory; label: string }[] = [
   { category: 'extrabiblical', label: 'Extra-biblical texts' },
   { category: 'commentary', label: 'Commentaries' },
   { category: 'reference', label: 'Reference works' },
+  { category: 'dictionary', label: 'Dictionaries' },
   { category: 'historical', label: 'Historical works' },
   { category: 'patristic', label: 'Church Fathers' },
   { category: 'rabbinic', label: 'Rabbinic literature' },
@@ -56,12 +57,6 @@ const SERIES_GROUPED: SourceCategory[] = ['patristic', 'rabbinic', 'reformation'
 // needs it: a standalone Reformation work belonging to no series should not
 // be filed as "Other (1)", which says nothing true about it.
 // An entry with `listAfterSeries` lists flat BELOW the series groups instead.
-
-// Footer works (dictionaries) file under the Add-ons section
-// rather than getting category sections of their own: like the Strong's
-// add-on, they augment the study experience around the text instead of
-// adding a readable pane work.
-const ADDON_CATEGORIES: SourceCategory[] = ['dictionary'];
 
 // Titles carry volume numbers, so a plain string sort files "Vol. 10" between
 // "Vol. 1" and "Vol. 2". `numeric` compares digit runs by value, which orders
@@ -356,7 +351,7 @@ export default function LibraryPanel({
 
   const visibleSections = sections.filter((s) => s.count > 0);
   const addonRows = rows
-    .filter((r) => r.addon || ADDON_CATEGORIES.includes(r.category))
+    .filter((r) => r.addon)
     .filter((r) => !query || rowHaystack(r, 'Add-ons').includes(query))
     .sort(compareByTitle);
 
@@ -425,9 +420,7 @@ export default function LibraryPanel({
           })}
 
           {/* Add-ons sit outside the category sections: the Strong's add-on
-              attaches data to a translation that's already installed, and
-              footer works (dictionaries) augment study around
-              the text rather than adding a pane work. */}
+              attaches data to a translation that's already installed. */}
           {(!query || addonRows.length > 0) && (
             <div className="library-section">
               <div className="search-group-label">Add-ons</div>

@@ -96,10 +96,10 @@ running list of what's done and what's next, not a commitment.
   `sources → books → entries` model with no new tables). Clicking a
   Strong's-tagged word while the footer is open feeds it the word in
   parallel with the concordance. The `dictionary` `SourceCategory` routes
-  "opening" a work to the footer instead of a pane; in the Library it files
-  under the **Add-ons** section beside the Strong's add-on, not as a
-  category section of its own — like Strong's, it augments study around the
-  text rather than adding a pane work.
+  "opening" a work to the footer instead of a pane; in the Library every
+  dictionary files under its own collapsible **Dictionaries** section (it
+  used to sit under Add-ons beside Strong's, until a second dictionary
+  arrived).
   **Provenance:** the text is the CrossWire SWORD "Smith" module —
   hand-transcribed, `DistributionLicense: Public Domain` — chosen over the
   archive.org page scans (e.g. `dictionaryofbwi01smit`), whose ABBYY OCR is
