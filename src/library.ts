@@ -53,6 +53,7 @@ import { NPNF214_TITLE, installNPNF214 } from './npnf214Import';
 import { SMITHS_TITLE, installSmiths } from './smithsImport';
 import { EASTON_TITLE, installEaston } from './eastonImport';
 import { ISBE_TITLE, installIsbe } from './isbeImport';
+import { HITCHCOCK_TITLE, installHitchcock } from './hitchcockImport';
 import { JFB_TITLE, installJfb } from './jfbImport';
 import { CALVIN_TITLE, installCalvinCommentaries } from './calvinCommentariesImport';
 import { CALVIN_INSTITUTES_TITLE, installCalvinInstitutes } from './calvinInstitutesImport';
@@ -1155,6 +1156,21 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       + 'Bromiley revision (1979–). 9,349 articles; reads in the study footer\'s Dictionary tab. Built by '
       + 'tools/isbe-encyclopedia/build.mjs, which refuses any module not marked public domain.',
     install: installIsbe,
+  },
+  {
+    id: 'hitchcock_names',
+    title: HITCHCOCK_TITLE,
+    language: 'en',
+    type: 'reference',
+    category: 'dictionary',
+    license: 'public domain',
+    licenseDetail:
+      "Hitchcock's Bible Names Dictionary, from Roswell D. Hitchcock's New and Complete Analysis of the Holy Bible "
+      + '(1869) — public domain. Text from the CrossWire SWORD "Hitchcock" module v2.0 (DistributionLicense: Public '
+      + 'Domain), itself built from the CCEL text. Seven names the module merges into the entry before them are split '
+      + 'back out. 2,623 names with their meanings; reads in the study footer’s Dictionary tab. Built by '
+      + 'tools/hitchcock-dictionary/build.mjs, which refuses any module not marked public domain.',
+    install: installHitchcock,
   },
   {
     id: 'jfb_commentary',

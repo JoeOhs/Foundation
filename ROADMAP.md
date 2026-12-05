@@ -142,6 +142,16 @@ running list of what's done and what's next, not a commitment.
   footer now lists headwords only and fetches the selected article alone,
   and letter browsing is uncapped (ISBE's A and S each pass 1,000).
   Installing takes about 15 seconds; uninstalling about a minute.
+  **Hitchcock's Bible Names Dictionary (1869)** ships as a fourth:
+  2,623 proper names with their meanings, from the CrossWire SWORD
+  "Hitchcock" module v2.0 (`DistributionLicense: Public Domain`, built
+  from the CCEL text), by `tools/hitchcock-dictionary/build.mjs`. Every
+  name and meaning matches the CCEL text; the module merges seven names
+  into the record before them (Aijeleth-Shahar into AIATH, Caleb-Ephratah,
+  El-elohe-Israel, Pahath-Moab, Perez-Uzza, Phalti Palti, and Shiloh (name
+  of a city)), which the build splits back out and fails on any other.
+  ABEL, ELI, NOAH and RAHAB each ship twice, as in the source.
+  Installing and uninstalling each take a few seconds.
 - **Footer commentary: Jamieson, Fausset & Brown (1871).** The study
   footer's Commentary tab, shipping **JFB** as a bundled Library work —
   19,442 verse-anchored comments across all 66 books. A new source *type*,

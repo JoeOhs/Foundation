@@ -1,5 +1,5 @@
 // Shared installer for the bundled dictionaries (smithsImport.ts,
-// eastonImport.ts). Each bundle is built by a tools/*-dictionary/build.mjs
+// eastonImport.ts, isbeImport.ts, hitchcockImport.ts). Each bundle is built by a tools/*-dictionary/build.mjs
 // from a public-domain CrossWire module — see those scripts for provenance.
 //
 // A dictionary maps onto the standard sources → books → entries model:

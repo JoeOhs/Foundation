@@ -1,7 +1,9 @@
 // Helpers shared by the CrossWire SWORD module builders
-// (smiths-dictionary, easton-dictionary): download/cache, a minimal zip
+// (smiths-dictionary, easton-dictionary, isbe-encyclopedia,
+// hitchcock-dictionary): download/cache, a minimal zip
 // reader, the public-domain license gate, text cleanup and the letter-grouped
-// bundle writer. Format-specific index parsing stays in each build script.
+// bundle writer, and the zLD index parser. Per-module markup handling stays in
+// each build script.
 
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
