@@ -15,6 +15,7 @@
     {
       "identifier": "http:default",
       "allow": [
+        { "url": "https://ebible.org/*" },
         { "url": "https://gitlab.com/*" },
         { "url": "https://raw.githubusercontent.com/*" }
       ]

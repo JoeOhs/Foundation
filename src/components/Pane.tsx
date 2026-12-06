@@ -378,7 +378,9 @@ function Pane({
     return () => { live = false; };
   }, [entryAnchored, entries, highlightsVersion, linksVersion]);
 
-  const showNav = mode === 'controller' || mode === 'solo';
+  // A follower whose source lacks the leader's book (an OT-only Bible while
+  // the leader is in Romans) navigates locally, so it needs its own controls.
+  const showNav = mode !== 'follower' || !followsRef;
 
   // A diagram renders as one block, at the position of its first loaded
   // entry, rather than line-by-line through the entries loop. Two reasons:
@@ -788,7 +790,7 @@ function Pane({
                 <button className="icon" onClick={() => stepChapter(1)} title="Next chapter">▶</button>
               </>
             )}
-            {mode === 'follower' && (
+            {mode === 'follower' && followsRef && (
               <span className="pane-loc-label" title="Following the group leader's navigation">
                 {effectiveBook ?? '—'}{hasChapters && activeChapter ? ` ${activeChapter}` : ''}
               </span>

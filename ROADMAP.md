@@ -1393,11 +1393,27 @@ running list of what's done and what's next, not a commitment.
   scrollmapper/bible_databases (ASV, BSB, YLT, Darby, Douay-Rheims
   Challoner, Geneva 1599, JPS 1917 Tanakh — all individually
   license-checked; see `src/library.ts`). Still open:
-  - *World English Bible* — canonical source is eBible.org, which
-    distributes zipped USFX/OSIS rather than raw JSON; needs an unzip step
-    in the importer plus adding `ebible.org` to the HTTP capability scope.
-    (Prefer static dumps over bible-api.com, which is rate-limited and asks
-    not to be bulk-scraped.)
+  - *World English Bible* — **done** 2026-12-05: WEB, WEB British Edition
+    and World Messianic Bible (= Hebrew Names Version) install from
+    eBible.org's zipped USFX via `src/ebibleUsfx.ts` (`ebible-usfx` format;
+    `ebible.org` added to the HTTP scope), each guarded on a phrase in the
+    zip's own `copr.htm`. Webster 1833 added from scrollmapper alongside.
+    Partial texts followed the same day: Leeser Tanakh, Noyes and the Open
+    English Bible (eBible, each with a `requireBooks` list) and Rotherham
+    (scrollmapper). The English Revised Version (eBible) followed after
+    the §3.6a follow-up. Tyndale NT and the WEB deuterocanon are on hold. The
+    AKJV and Wycliffe (full and portions) were rejected on 2026-12-05 as
+    not worth the residual licence risk (audit §3.12).
+  - *English candidates audit (2026-12-05)* — see `docs/BIBLE-LICENSE-AUDIT-ENGLISH.md`.
+  - *Septuagint* — **added** 2026-12-05: Brenton's English Septuagint and
+    the Greek text of his edition, two `bible` entries from eBible read side
+    by side in parallel panes (same LXX verse grid; no word-level alignment).
+    `ebibleUsfx.ts` gained a per-entry `bookMap` for the Greek Esther and
+    Daniel, Esdras B (split into Ezra/Nehemiah) and the deuterocanon. LXX
+    Psalm numbering is kept as printed, as for the DRC. Still open: an
+    LXX↔Hebrew Psalm/Jeremiah mapping table, which would benefit the DRC too;
+    Thomson (rejected for now) and Swete (needs sign-off). See
+    `docs/SEPTUAGINT-AUDIT.md`.
   - *Commentaries* — CCEL hosts Matthew Henry (both the Concise and the
     full six-volume Commentary, explicitly marked public domain) and
     Jamieson-Fausset-Brown in HTML and SWORD-module form. The SWORD route
@@ -2698,6 +2714,7 @@ coordinates still separate cleanly.
   where an older translation in the same language is free), and that check
   is the actual work. In keeping with the note at the top of this file,
   nothing here is a commitment to a particular language or timeline.
+  Septuagint candidates (Brenton, Thomson, Swete, Rahlfs) are audited in docs/SEPTUAGINT-AUDIT.md.
 - Original-language (Greek/Hebrew) tooling — explicitly out of scope for v1,
   may be worth revisiting once the core reading/study experience is solid.
 - A defined, versioned import/export format for notes and freeform texts, so

@@ -1,5 +1,7 @@
 import { fetch as httpFetch } from '@tauri-apps/plugin-http';
 import { insertParsedSource, insertTocEntries } from './db';
+import { CANONICAL_BOOKS } from './bibleMeta';
+import { ebibleUsfxToParsedSource, type UsfxBookMap } from './ebibleUsfx';
 import {
   asChapterTocWork, bibleJsonToParsedSource, scrollmapperJsonToParsedSource,
   type BibleJsonBook, type ScrollmapperJson,
@@ -87,14 +89,40 @@ export interface LibraryEntry {
   // for Bible translations varies a lot by edition/revision.
   licenseDetail: string;
   // bible-json: thiagobodruk/bible shape; scrollmapper-json:
-  // scrollmapper/bible_databases shape. Both hosts are already allowed in
-  // the Rust HTTP capability scope (raw.githubusercontent.com).
-  format: 'bible-json' | 'scrollmapper-json';
+  // scrollmapper/bible_databases shape (both on raw.githubusercontent.com);
+  // ebible-usfx: eBible.org's zipped USFX (ebible.org). Every host must be
+  // in the Rust HTTP capability scope (src-tauri/capabilities/default.json).
+  format: 'bible-json' | 'scrollmapper-json' | 'ebible-usfx';
   url: string;
   // scrollmapper-json only: install just these books (by the file's own
   // names), in this order — the Apocrypha is cut out of the full KJVA.
   books?: string[];
+  // ebible-usfx only: text that must appear in the zip's own copr.htm, so
+  // an upstream swap to a different edition fails the install.
+  expectCopyright?: string;
+  // ebible-usfx only: canonical books that must be present (default: all
+  // 66). Partial translations list what they have; more installs too.
+  requireBooks?: string[];
+  // ebible-usfx only: book codes beyond the 66 to install (see UsfxBookMap).
+  bookMap?: UsfxBookMap;
 }
+
+const OT = CANONICAL_BOOKS.slice(0, 39);
+const NT = CANONICAL_BOOKS.slice(39);
+
+// Brenton's Septuagint, both languages: Greek Esther and Daniel install
+// under the canonical names (the DRC precedent), Esdras B splits into
+// Ezra/Nehemiah, and the deuterocanon is appended in DRC/KJVA naming.
+const BRENTON_BOOK_MAP: UsfxBookMap = {
+  EZR: { split: 10, first: 'Ezra', rest: 'Nehemiah' },
+  ESG: 'Esther', DAG: 'Daniel',
+  TOB: 'Tobit', JDT: 'Judith', WIS: 'Wisdom', SIR: 'Sirach', BAR: 'Baruch',
+  LJE: 'Letter of Jeremiah', SUS: 'Susanna', BEL: 'Bel and the Dragon',
+  '1MA': 'I Maccabees', '2MA': 'II Maccabees', '1ES': 'I Esdras',
+  MAN: 'Prayer of Manasses', '3MA': 'III Maccabees', '4MA': 'IV Maccabees',
+};
+const BRENTON_EXTRA_BOOKS = Object.values(BRENTON_BOOK_MAP)
+  .filter((m): m is string => typeof m === 'string' && !CANONICAL_BOOKS.includes(m));
 
 // Curated manually, not fetched from a remote index (yet — see ROADMAP.md).
 // Every entry here has been individually checked for public-domain status;
@@ -235,6 +263,155 @@ export const LIBRARY_MANIFEST: LibraryEntry[] = [
     format: 'scrollmapper-json',
     url: 'https://raw.githubusercontent.com/scrollmapper/bible_databases/master/formats/json/JPS.json',
   },
+  {
+    id: 'en_webster',
+    title: 'Webster Bible (1833)',
+    language: 'en',
+    type: 'bible',
+    category: 'bible',
+    license: 'public domain',
+    licenseDetail: 'Noah Webster’s 1833 amended King James text (New Haven: Durrie & Peck); Webster died 1843 — public domain.',
+    format: 'scrollmapper-json',
+    url: 'https://raw.githubusercontent.com/scrollmapper/bible_databases/master/formats/json/Webster.json',
+  },
+  {
+    id: 'en_rotherham',
+    title: 'Rotherham’s Emphasised Bible (1902)',
+    language: 'en',
+    type: 'bible',
+    category: 'bible',
+    license: 'public domain',
+    licenseDetail: 'J. B. Rotherham’s Emphasised Bible (Samuel Bagster & Sons, 1902); Rotherham died 1910 — public domain. Rotherham’s comma-pauses come through, but his special emphasis signs are not reproduced in this plain text.',
+    format: 'scrollmapper-json',
+    url: 'https://raw.githubusercontent.com/scrollmapper/bible_databases/master/formats/json/Rotherham.json',
+  },
+  // ---- eBible.org (zipped USFX; see docs/BIBLE-LICENSE-AUDIT-ENGLISH.md) ----
+  // The zips also carry the deuterocanon and front matter; only the 66
+  // canonical books are installed. Footnotes, cross-references and Psalm
+  // titles are dropped, as for every other Bible here.
+  {
+    id: 'en_web',
+    title: 'World English Bible',
+    language: 'en',
+    type: 'bible',
+    category: 'bible',
+    license: 'public domain',
+    licenseDetail: 'Dedicated to the public domain by eBible.org. “World English Bible” is a trademark of eBible.org, used here for an unaltered copy of the text.',
+    format: 'ebible-usfx',
+    url: 'https://ebible.org/Scriptures/engwebp_usfx.zip',
+    expectCopyright: 'The World English Bible is in the Public Domain.',
+  },
+  {
+    id: 'en_webbe',
+    title: 'World English Bible (British Edition)',
+    language: 'en',
+    type: 'bible',
+    category: 'bible',
+    license: 'public domain',
+    licenseDetail: 'Dedicated to the public domain by eBible.org. “World English Bible” is a trademark of eBible.org, used here for an unaltered copy of the text.',
+    format: 'ebible-usfx',
+    url: 'https://ebible.org/Scriptures/engwebpb_usfx.zip',
+    expectCopyright: 'The World English Bible British Edition is not copyrighted. It is in the Public Domain.',
+  },
+  {
+    id: 'en_wmb',
+    title: 'World Messianic Bible (Hebrew Names Version)',
+    language: 'en',
+    type: 'bible',
+    category: 'bible',
+    license: 'public domain',
+    licenseDetail: 'Dedicated to the public domain by eBible.org. “World Messianic Bible” is a trademark, used here for an unaltered copy of the text.',
+    format: 'ebible-usfx',
+    url: 'https://ebible.org/Scriptures/engwmb_usfx.zip',
+    expectCopyright: 'The World Messianic Bible is in the Public Domain.',
+  },
+  // eBible's copyright page for these three only says "Public Domain"
+  // under the edition's own title, so the guard pins the two together.
+  {
+    id: 'en_leeser',
+    title: 'Leeser Tanakh (1853)',
+    language: 'en',
+    type: 'bible',
+    category: 'bible',
+    license: 'public domain',
+    licenseDetail: 'Isaac Leeser’s 1853 English Tanakh (Old Testament only); Leeser died 1868 — public domain. Verses follow English numbering; where the Hebrew numbers differ, Leeser’s Hebrew verse number is kept in parentheses, e.g. “(51:4)”.',
+    format: 'ebible-usfx',
+    url: 'https://ebible.org/Scriptures/englee_usfx.zip',
+    expectCopyright: 'The Isaac Leeser Tanakh (Jewish Bible) Public Domain',
+    requireBooks: OT,
+  },
+  {
+    id: 'en_noyes',
+    title: 'Noyes Bible (1869)',
+    language: 'en',
+    type: 'bible',
+    category: 'bible',
+    license: 'public domain',
+    licenseDetail: 'George R. Noyes’s translation (American Unitarian Association, 1869); Noyes died 1868 — public domain. Only Job–Malachi of the Old Testament, plus the New Testament from Tischendorf’s Greek text. Italics in the print mark emphasis, and brackets hold the translator’s comments.',
+    format: 'ebible-usfx',
+    url: 'https://ebible.org/Scriptures/engnoy_usfx.zip',
+    expectCopyright: 'The Holy Bible, translated into English by George Noyes (1869) Public Domain',
+    requireBooks: [...CANONICAL_BOOKS.slice(17, 39), ...NT],
+  },
+  {
+    id: 'en_rv',
+    title: 'English Revised Version (1885)',
+    language: 'en',
+    type: 'bible',
+    category: 'bible',
+    license: 'public domain',
+    licenseDetail: 'The British Revised Version (NT 1881, OT 1885), distinct from the American Standard Version. Not covered by the Crown’s perpetual right, which the House of Commons Library limits to the Authorised Version; its ordinary UK copyright, bought from the revisers by the Oxford and Cambridge presses, ended 31 Dec 2003 (last reviser, A. H. Sayce, died 1933). Public domain in the US.',
+    format: 'ebible-usfx',
+    url: 'https://ebible.org/Scriptures/eng-rv_usfx.zip',
+    expectCopyright: 'The Revised Version of the Holy Bible (1895) with Apocrypha Public Domain',
+  },
+  {
+    id: 'en_oeb',
+    title: 'Open English Bible (NT, Psalms and selected OT)',
+    language: 'en',
+    type: 'bible',
+    category: 'bible',
+    license: 'CC0',
+    licenseDetail: 'Modern translation dedicated to the public domain (CC0) by OpenEnglishBible.org. Still in progress: the New Testament is complete, but only part of the Old Testament is translated so far. Reinstall to pick up newly released books.',
+    format: 'ebible-usfx',
+    url: 'https://ebible.org/Scriptures/engoebus_usfx.zip',
+    expectCopyright: 'The Holy Bible, Open English Bible translation, U. S. spelling edition Public Domain',
+    requireBooks: ['Genesis', 'Joshua', 'Ruth', 'Esther', 'Psalms', ...CANONICAL_BOOKS.slice(27, 39), ...NT],
+  },
+  // ---- Brenton's Septuagint (see docs/SEPTUAGINT-AUDIT.md) ----
+  // English and Greek ship as two entries, read side by side in parallel
+  // panes: both follow the same LXX verse grid, so they line up verse by
+  // verse (there is no word-level alignment in either file). LXX Psalm
+  // numbering and Jeremiah's LXX order are kept as printed, as the DRC
+  // keeps the Vulgate's; Esdras B is split into Ezra and Nehemiah.
+  {
+    id: 'en_brenton',
+    title: 'Brenton Septuagint (with Apocrypha)',
+    language: 'en',
+    type: 'bible',
+    category: 'bible',
+    license: 'public domain',
+    licenseDetail: 'Sir Lancelot C. L. Brenton’s English translation of the Greek Old Testament (Bagster; first published 1844, with the Apocrypha 1851; eBible’s text follows the 1870 Greek–English edition with documented corrections). Brenton died 1862 — public domain. The Old Testament of the Orthodox Church: Psalms use the Septuagint numbering (Psalm 22 here is “The Lord is my shepherd”, as in the Douay-Rheims), Jeremiah 25–51 follow the Septuagint order, and Esther and Daniel are the longer Greek forms. Includes 1 Esdras, 3–4 Maccabees, the Prayer of Manasses and Psalm 151. Proverbs 30 and 31:1–9 stand inside chapter 24, as in the Septuagint; the Septuagint’s extra verses (e.g. Genesis 31:50, Joshua 24:31) share the number of the verse before them.',
+    format: 'ebible-usfx',
+    url: 'https://ebible.org/Scriptures/eng-Brenton_usfx.zip',
+    expectCopyright: 'Translation of the Greek Septuagint into English by Sir Lancelot Charles Lee Brenton Published in 1851, and now in the Public Domain.',
+    requireBooks: [...OT, ...BRENTON_EXTRA_BOOKS],
+    bookMap: BRENTON_BOOK_MAP,
+  },
+  {
+    id: 'el_brenton',
+    title: 'Septuagint, Greek (Brenton)',
+    language: 'el',
+    type: 'bible',
+    category: 'bible',
+    license: 'public domain',
+    licenseDetail: 'The Greek text printed in Brenton’s Septuagint (the Vatican text, Valpy’s edition; Bagster, 1851). Brenton died 1862 — public domain. Same books and verse numbering as Brenton’s English, for reading side by side. 1 Samuel 17:12–31 is absent from this Greek text, so those verses show in the English only. The transcription has occasional typos.',
+    format: 'ebible-usfx',
+    url: 'https://ebible.org/Scriptures/grcbrent_usfx.zip',
+    expectCopyright: 'The Greek Septuagint with Apocrypha, compiled by Sir Lancelot C. L. Brenton',
+    requireBooks: [...OT, ...BRENTON_EXTRA_BOOKS],
+    bookMap: BRENTON_BOOK_MAP,
+  },
   // ---- extra-biblical ----
   // `type: 'extra-biblical'`, installed as a freeform work with a chapter
   // TOC (see asChapterTocWork): own pane, entry-anchored marks. That
@@ -319,6 +496,10 @@ export async function downloadAndInstall(
     // Bibles are read in a navigable pane; anything else downloaded here
     // reads as its own work with a chapter TOC.
     if (entry.type !== 'bible') parsed = asChapterTocWork(parsed);
+  } else if (entry.format === 'ebible-usfx') {
+    if (!entry.expectCopyright) throw new Error(`${entry.id}: ebible-usfx entries need expectCopyright`);
+    const zip = new Uint8Array(await res.arrayBuffer());
+    parsed = ebibleUsfxToParsedSource(zip, entry.title, entry.expectCopyright, entry.requireBooks, entry.bookMap);
   } else {
     const data: BibleJsonBook[] = await res.json();
     parsed = bibleJsonToParsedSource(data, entry.title);

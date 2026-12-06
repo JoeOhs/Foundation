@@ -47,12 +47,78 @@ Ships with the **King James Version** and **Bible in Basic English**.
 
 ## Get started
 
-Prerequisites: Node 20+ and Rust (stable; MSVC toolchain on Windows).
+Foundation builds from source. You need three things: **Node.js**, **Rust**, and your platform's native build tools. A one-time setup takes about 15–30 minutes, mostly downloads.
+
+### 1. Install the prerequisites
+
+<details>
+<summary><b>Windows</b></summary>
+
+1. **Microsoft C++ Build Tools** — download from [visualstudio.microsoft.com/visual-cpp-build-tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/). In the installer, tick **"Desktop development with C++"** and install.
+2. **WebView2** — already included in Windows 10 (recent) and 11. If not, get the "Evergreen Bootstrapper" from [developer.microsoft.com/microsoft-edge/webview2](https://developer.microsoft.com/microsoft-edge/webview2/).
+3. **Rust** — download and run `rustup-init.exe` from [rustup.rs](https://rustup.rs/). Accept the defaults (it picks the MSVC toolchain).
+4. **Node.js 20 or newer** — download the LTS installer from [nodejs.org](https://nodejs.org/) and accept the defaults.
+5. **Git** (to clone the repo) — [git-scm.com](https://git-scm.com/download/win).
+
+Or, with `winget` in PowerShell:
+
+```powershell
+winget install Microsoft.VisualStudio.2022.BuildTools --override "--wait --passive --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
+winget install Rustlang.Rustup OpenJS.NodeJS.LTS Git.Git
+```
+
+</details>
+
+<details>
+<summary><b>macOS</b></summary>
 
 ```bash
+xcode-select --install                                        # Apple's command-line build tools
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh  # Rust
+brew install node git                                         # or use the installer from nodejs.org
+```
+
+(No Homebrew? Get it from [brew.sh](https://brew.sh/), or install Node from [nodejs.org](https://nodejs.org/).)
+
+</details>
+
+<details>
+<summary><b>Linux (Debian/Ubuntu)</b></summary>
+
+```bash
+sudo apt update
+sudo apt install libwebkit2gtk-4.1-dev build-essential curl wget file \
+  libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev git
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+```
+
+Then install Node 20+ from [nodejs.org](https://nodejs.org/) or via [nvm](https://github.com/nvm-sh/nvm). Other distros: see [Tauri's prerequisites guide](https://v2.tauri.app/start/prerequisites/).
+
+</details>
+
+**Close and reopen your terminal** after installing so the new tools are on your PATH. Check everything is in place:
+
+```bash
+node --version    # v20 or higher
+cargo --version   # any recent stable version
+```
+
+### 2. Get the code and run it
+
+```bash
+git clone https://github.com/JoeOhs/Foundation.git
+cd Foundation
 npm install
 npm run tauri dev
 ```
+
+The first run compiles the Rust side and can take several minutes; later runs are fast. To build an installable app instead, run `npm run tauri build` — the installer lands in `src-tauri/target/release/bundle/`.
+
+### Troubleshooting
+
+- **`cargo` / `node` not found** — reopen the terminal (or restart Windows) so PATH updates take effect.
+- **`link.exe not found` (Windows)** — the C++ Build Tools are missing the "Desktop development with C++" workload; rerun the installer and add it.
+- **`webkit2gtk` errors (Linux)** — the system packages in step 1 aren't installed.
 
 ## Learn more
 
