@@ -1,41 +1,119 @@
-// Standalone data-prep script: downloads ThML XML of Nicene and Post-Nicene
-// Fathers, Series I, Volume 11 from CCEL, parses, strips footnotes, writes
-// npnf111.json for Foundation's compound-work import.
+// Standalone data-prep script: downloads ThML XML of one volume of the Nicene
+// and Post-Nicene Fathers, Series I from CCEL, parses, strips footnotes,
+// writes npnf1NN/npnf1NN.json for Foundation's compound-work import and
+// copies it to public/library/patristic/.
 //
-// PROVENANCE — NPNF Series I, Vol. 11:
-// Chrysostom: Homilies on the Acts of the Apostles and the Epistle to the Romans.
-// Edited by Philip Schaff. First published 1886–1889. Public domain.
+//   node build.mjs npnf104 [--refetch]
 //
-// FOOTNOTES: Excluded (same as all NPNF Series I volumes). Audited against
-// this volume rather than assumed: <note> is the only apparatus element, all
-// 1,710 are balanced, none nested and none self-closing, so the non-greedy
-// strip is safe; every one sits inside a <p>, so stripping must happen before
-// paragraph extraction. Three different <note> attribute conventions turn up
-// across Series I — `id,n,place` (most volumes), `id,n` (Vol. 10) and
-// `anchored,id,n,place` (Vol. 13) — so the strip is kept attribute-agnostic.
+// The XML is cached in npnf1NN/raw/; --refetch downloads it again, naming a
+// contact in the User-Agent from FOUNDATION_CCEL_CONTACT if that is set.
 //
-// STRUCTURE — two separate div1 works rather than one merged list: 55
-// homilies on Acts and 32 on Romans, the latter behind a Preface and an
-// Argument. Both label homilies fully in `title`. No div3 anywhere.
+// PROVENANCE — every volume edited by Philip Schaff, first published
+// 1886–1889. Public domain.
+//
+// FOOTNOTES: Excluded. Audited per volume rather than assumed: <note> is the
+// only apparatus element, every one is balanced, none nested and none
+// self-closing, so the non-greedy strip is safe; every one sits inside a <p>,
+// so stripping must happen before paragraph extraction. Three different
+// <note> attribute conventions turn up across Series I — `id,n,place` (most
+// volumes), `id,n` (Vol. 10) and `anchored,id,n,place` (Vol. 13) — so the
+// strip is kept attribute-agnostic. Note counts are listed per volume below.
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const RAW_DIR = path.join(__dirname, 'raw');
-const VOLUME_ID = 'npnf111';
-const OUTPUT_PATH = path.join(__dirname, `${VOLUME_ID}.json`);
-const DEPLOY_PATH = path.join(__dirname, '..', '..', '..', 'public', 'library', 'patristic', `${VOLUME_ID}.json`);
+// Each volume's title, its audited <note> count, and the STRUCTURE that
+// groupDiv2s() and divTitle() have to handle in it.
+const VOLUMES = {
+  // 3,034 notes. Prolegomena and the Letters are flat runs whose div2s hold
+  // text directly; the Confessions and the Retractations are Book containers
+  // whose div3s are chapters. groupDiv2s() tells them apart by where the body
+  // text sits, so both shapes coexist without special-casing.
+  npnf101: 'Augustine: Prolegomena, Confessions, Letters',
+  // 2,024 notes. Two Book containers (City of God, 22 Books; On Christian
+  // Doctrine, 4), each div2 a Book holding div3 chapters, plus prefatory
+  // div2s that become their own single-chapter works.
+  npnf102: 'Augustine: City of God, On Christian Doctrine',
+  // 2,776 notes. Book containers throughout: On the Holy Trinity's 15 Books
+  // and the doctrinal/moral treatises all carry div3 chapters under div2.
+  npnf103: 'Augustine: On the Holy Trinity, Doctrinal Treatises, Moral Treatises',
+  // 2,570 notes. Book containers, with several treatises whose div2s hold
+  // text directly and so become chapters of one work rather than a work
+  // apiece.
+  npnf104: 'Augustine: Anti-Manichaean Writings, Anti-Donatist Writings',
+  // 3,717 notes. Mixes both shapes in one file: treatises whose div2s are
+  // Books (holding div3 chapters) and treatises whose div2s ARE the chapters.
+  npnf105: 'Augustine: Anti-Pelagian Writings',
+  // 4,328 notes. The Harmony is a Book container (Books I-IV with div3
+  // chapters); the Sermon on the Mount splits into two div3-bearing works;
+  // the 97 Sermons are a flat run of div2 chapters.
+  npnf106: 'Augustine: Sermon on the Mount, Harmony of the Gospels, Homilies on the Gospels',
+  // 2,570 notes. Flat runs throughout: 124 Tractates on John and 17 Homilies
+  // on 1 John are div2 chapters of one work each, and the Soliloquies' two
+  // Books likewise hold their text directly.
+  npnf107: 'Augustine: Homilies on the Gospel of John, Homilies on the First Epistle of John, Soliloquies',
+  // 6,022 notes. One flat run of 150 Psalm expositions. Four of them are
+  // internally subdivided (Psalm CXIX into its 22 acrostic stanzas), which is
+  // why groupDiv2s() weighs where the text sits rather than counting
+  // div3-bearing div2s: each stays one chapter, stanza headings kept inline.
+  npnf108: 'Augustine: Expositions on the Psalms',
+  // 1,873 notes. No div3 anywhere: div1 is a work, div2 a Book, Letter,
+  // Instruction or Homily holding its text directly, so the depth is
+  // Work -> Homily, one level shallower than the Augustine volumes.
+  npnf109: 'Chrysostom: On the Priesthood, Ascetic Treatises, Select Homilies and Letters, Homilies on the Statues',
+  // 3,184 notes. One run of 86 homilies on Matthew, no div3 but for the
+  // Introductory Essay. CCEL splits each homily's label here: `title` holds
+  // the scripture ("Matthew I. 1.", repeated across consecutive homilies) and
+  // `shorttitle` the sequence ("Homily II"), so divTitle() folds them.
+  npnf110: 'Chrysostom: Homilies on the Gospel of St. Matthew',
+  // 1,710 notes. Two separate div1 works rather than one merged list: 55
+  // homilies on Acts and 32 on Romans, the latter behind a Preface and an
+  // Argument. Both label homilies fully in `title`. No div3 anywhere.
+  npnf111: 'Chrysostom: Homilies on the Acts of the Apostles and the Epistle to the Romans',
+  // 1,059 notes. Two div1 works, First and Second Corinthians, each a flat run
+  // of homilies with no div3. Titles already read "Homily I", so no label
+  // folding is needed here (Vol. 14, whose titles repeat, is why it exists).
+  npnf112: 'Chrysostom: Homilies on First and Second Corinthians',
+  // 1,576 notes. The deepest of the Chrysostom volumes, and the only one with
+  // div3. The eight epistles are NOT eight div1s: the source groups them in
+  // three, matching the original three-part publication — Galatians+Ephesians,
+  // Philippians+Colossians+Thessalonians, Timothy+Titus+Philemon. Within each,
+  // div2 is one epistle and div3 is one homily, so groupDiv2s() sees a Book
+  // container and gives every epistle its own work with its homilies as
+  // chapters. div3 titles are scripture ranges, all 114 already distinct, so
+  // divTitle() folding is cosmetic here rather than load-bearing — it adds the
+  // number each homily opens with ("Homily II. 1 Timothy 1:5-7") so this
+  // volume reads the same way as Vols 12 and 14.
+  npnf113: 'Chrysostom: Homilies on Galatians, Ephesians, Philippians, Colossians, Thessalonians, Timothy, Titus, and Philemon',
+  // 3,526 notes. Two div1 works, John (90 div2) and Hebrews (38 div2), both
+  // flat runs with no div3. This is the volume that forced divTitle()'s
+  // leading-paragraph fallback: its titles are scripture references that
+  // repeat ("John 1.1" three times running) and its shorttitle is empty, so
+  // neither Vol. 10's trick nor the raw title can tell those homilies apart.
+  // The number comes from each homily's own opening line ("Homily II.").
+  npnf114: 'Chrysostom: Homilies on the Gospel of St. John, Homilies on Hebrews',
+};
 
-const VOLUME_NUMBER = 11;
-const VOLUME_TITLE =
-  'Nicene and Post-Nicene Fathers, Series I, Vol. 11: Chrysostom: Homilies on the Acts of the Apostles and the Epistle to the Romans';
+const VOLUME_ID = process.argv[2];
+if (!(VOLUME_ID in VOLUMES)) {
+  console.error(`Usage: node build.mjs <${Object.keys(VOLUMES).join('|')}> [--refetch]`);
+  process.exit(1);
+}
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const RAW_DIR = path.join(__dirname, VOLUME_ID, 'raw');
+const OUTPUT_PATH = path.join(__dirname, VOLUME_ID, `${VOLUME_ID}.json`);
+const DEPLOY_PATH = path.join(__dirname, '..', '..', 'public', 'library', 'patristic', `${VOLUME_ID}.json`);
+
+const VOLUME_NUMBER = Number(VOLUME_ID.slice(-2));
+const VOLUME_TITLE = `Nicene and Post-Nicene Fathers, Series I, Vol. ${VOLUME_NUMBER}: ${VOLUMES[VOLUME_ID]}`;
 const MIN_PARAGRAPHS = 500;
 
 const THML_URL = `https://ccel.org/ccel/s/schaff/${VOLUME_ID}.xml`;
+const CONTACT = process.env.FOUNDATION_CCEL_CONTACT;
 const USER_AGENT =
-  'FoundationNPNFBuilder/1.0 (personal, non-commercial, offline Bible study app; one-time archival fetch; contact: shintax909@gmail.com)';
+  'FoundationNPNFBuilder/1.0 (personal, non-commercial, offline Bible study app; one-time archival fetch' +
+  (CONTACT ? `; contact: ${CONTACT})` : ')');
 
 async function fetchText(url) {
   const controller = new AbortController();

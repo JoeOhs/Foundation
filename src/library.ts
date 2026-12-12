@@ -813,7 +813,7 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       'Nicene and Post-Nicene Fathers, Series I, Vol. 1. Edited by Philip Schaff (first published ' +
       '1886, Buffalo, NY, by the Christian Literature Publishing Co.). Editor deceased 1893; text in ' +
       'the public domain in the United States. Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/npnf101). ' +
-      'Editorial footnotes excluded. Built by tools/npnf1/npnf101/build.mjs.',
+      'Editorial footnotes excluded. Built by tools/npnf1/build.mjs npnf101.',
   },
   {
     ...patristicVolume('npnf102',
@@ -827,7 +827,7 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       'Nicene and Post-Nicene Fathers, Series I, Vol. 2. Edited by Philip Schaff (first published ' +
       '1886–1889, Buffalo, NY, by the Christian Literature Publishing Co.). Editor deceased 1893; text ' +
       'in the public domain in the United States. Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/npnf102). ' +
-      'Editorial footnotes excluded. Built by tools/npnf1/npnf102/build.mjs.',
+      'Editorial footnotes excluded. Built by tools/npnf1/build.mjs npnf102.',
   },
   {
     ...patristicVolume('npnf103',
@@ -841,7 +841,7 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       'Nicene and Post-Nicene Fathers, Series I, Vol. 3. Edited by Philip Schaff (first published ' +
       '1886–1889, Buffalo, NY, by the Christian Literature Publishing Co.). Editor deceased 1893; text ' +
       'in the public domain in the United States. Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/npnf103). ' +
-      'Editorial footnotes excluded. Built by tools/npnf1/npnf103/build.mjs.',
+      'Editorial footnotes excluded. Built by tools/npnf1/build.mjs npnf103.',
   },
   {
     ...patristicVolume('npnf104',
@@ -855,7 +855,7 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       'Nicene and Post-Nicene Fathers, Series I, Vol. 4. Edited by Philip Schaff (first published ' +
       '1886–1889, Buffalo, NY, by the Christian Literature Publishing Co.). Editor deceased 1893; text ' +
       'in the public domain in the United States. Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/npnf104). ' +
-      'Editorial footnotes excluded. Built by tools/npnf1/npnf104/build.mjs.',
+      'Editorial footnotes excluded. Built by tools/npnf1/build.mjs npnf104.',
   },
   {
     ...patristicVolume('npnf105',
@@ -869,7 +869,7 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       'Nicene and Post-Nicene Fathers, Series I, Vol. 5. Edited by Philip Schaff (first published ' +
       '1886–1889, Buffalo, NY, by the Christian Literature Publishing Co.). Editor deceased 1893; text ' +
       'in the public domain in the United States. Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/npnf105). ' +
-      'Editorial footnotes excluded. Built by tools/npnf1/npnf105/build.mjs.',
+      'Editorial footnotes excluded. Built by tools/npnf1/build.mjs npnf105.',
   },
   {
     ...patristicVolume('npnf106',
@@ -883,7 +883,7 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       'Nicene and Post-Nicene Fathers, Series I, Vol. 6. Edited by Philip Schaff (first published ' +
       '1886–1889, Buffalo, NY, by the Christian Literature Publishing Co.). Editor deceased 1893; text ' +
       'in the public domain in the United States. Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/npnf106). ' +
-      'Editorial footnotes excluded. Built by tools/npnf1/npnf106/build.mjs.',
+      'Editorial footnotes excluded. Built by tools/npnf1/build.mjs npnf106.',
   },
   {
     ...patristicVolume('npnf107',
@@ -897,7 +897,7 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       'Nicene and Post-Nicene Fathers, Series I, Vol. 7. Edited by Philip Schaff (first published ' +
       '1886–1889, Buffalo, NY, by the Christian Literature Publishing Co.). Editor deceased 1893; text ' +
       'in the public domain in the United States. Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/npnf107). ' +
-      'Editorial footnotes excluded. Built by tools/npnf1/npnf107/build.mjs.',
+      'Editorial footnotes excluded. Built by tools/npnf1/build.mjs npnf107.',
   },
   {
     ...patristicVolume('npnf108',
@@ -911,7 +911,7 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       'Nicene and Post-Nicene Fathers, Series I, Vol. 8. Edited by Philip Schaff (first published ' +
       '1886–1889, Buffalo, NY, by the Christian Literature Publishing Co.). Editor deceased 1893; text ' +
       'in the public domain in the United States. Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/npnf108). ' +
-      'Editorial footnotes excluded. Built by tools/npnf1/npnf108/build.mjs.',
+      'Editorial footnotes excluded. Built by tools/npnf1/build.mjs npnf108.',
   },
   {
     ...patristicVolume('npnf109',
@@ -925,7 +925,7 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       'Nicene and Post-Nicene Fathers, Series I, Vol. 9. Edited by Philip Schaff (first published ' +
       '1886–1889, Buffalo, NY, by the Christian Literature Publishing Co.). Editor deceased 1893; text ' +
       'in the public domain in the United States. Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/npnf109). ' +
-      'Editorial footnotes excluded. Built by tools/npnf1/npnf109/build.mjs.',
+      'Editorial footnotes excluded. Built by tools/npnf1/build.mjs npnf109.',
   },
   {
     ...patristicVolume('npnf110',
@@ -939,7 +939,7 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       'Nicene and Post-Nicene Fathers, Series I, Vol. 10. Edited by Philip Schaff (first published ' +
       '1886–1889, Buffalo, NY, by the Christian Literature Publishing Co.). Editor deceased 1893; text ' +
       'in the public domain in the United States. Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/npnf110). ' +
-      'Editorial footnotes excluded. Built by tools/npnf1/npnf110/build.mjs.',
+      'Editorial footnotes excluded. Built by tools/npnf1/build.mjs npnf110.',
   },
   {
     ...patristicVolume('npnf111',
@@ -953,7 +953,7 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       'Nicene and Post-Nicene Fathers, Series I, Vol. 11. Edited by Philip Schaff (first published ' +
       '1886–1889, Buffalo, NY, by the Christian Literature Publishing Co.). Editor deceased 1893; text ' +
       'in the public domain in the United States. Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/npnf111). ' +
-      'Editorial footnotes excluded. Built by tools/npnf1/npnf111/build.mjs.',
+      'Editorial footnotes excluded. Built by tools/npnf1/build.mjs npnf111.',
   },
   {
     ...patristicVolume('npnf112',
@@ -967,7 +967,7 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       'Nicene and Post-Nicene Fathers, Series I, Vol. 12. Edited by Philip Schaff (first published ' +
       '1886–1889, Buffalo, NY, by the Christian Literature Publishing Co.). Editor deceased 1893; text ' +
       'in the public domain in the United States. Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/npnf112). ' +
-      'Editorial footnotes excluded. Built by tools/npnf1/npnf112/build.mjs.',
+      'Editorial footnotes excluded. Built by tools/npnf1/build.mjs npnf112.',
   },
   {
     ...patristicVolume('npnf113',
@@ -981,7 +981,7 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       'Nicene and Post-Nicene Fathers, Series I, Vol. 13. Edited by Philip Schaff (first published ' +
       '1886–1889, Buffalo, NY, by the Christian Literature Publishing Co.). Editor deceased 1893; text ' +
       'in the public domain in the United States. Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/npnf113). ' +
-      'Editorial footnotes excluded. Built by tools/npnf1/npnf113/build.mjs.',
+      'Editorial footnotes excluded. Built by tools/npnf1/build.mjs npnf113.',
   },
   {
     ...patristicVolume('npnf114',
@@ -995,7 +995,7 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       'Nicene and Post-Nicene Fathers, Series I, Vol. 14. Edited by Philip Schaff (first published ' +
       '1886–1889, Buffalo, NY, by the Christian Literature Publishing Co.). Editor deceased 1893; text ' +
       'in the public domain in the United States. Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/npnf114). ' +
-      'Editorial footnotes excluded. Built by tools/npnf1/npnf114/build.mjs.',
+      'Editorial footnotes excluded. Built by tools/npnf1/build.mjs npnf114.',
   },
   {
     ...patristicVolume('npnf201',
