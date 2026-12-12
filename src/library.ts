@@ -655,7 +655,7 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       '1867, Edinburgh); revised for the American edition by A. Cleveland Coxe (first published 1885, ' +
       'Buffalo, NY). All editors deceased before 1930; text in the public domain in the United States. ' +
       'Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/anf01). Editorial footnotes (both Roberts/Donaldson ' +
-      'and Coxe) are excluded from the text. Built by tools/anf/anf01/build.mjs.',
+      'and Coxe) are excluded from the text. Built by tools/anf/build.mjs anf01.',
   },
   {
     ...patristicVolume('anf02',
@@ -670,7 +670,7 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       '1867, Edinburgh); revised for the American edition by A. Cleveland Coxe (first published 1885, ' +
       'Buffalo, NY). All editors deceased before 1930; text in the public domain in the United States. ' +
       'Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/anf02). Editorial footnotes (both Roberts/Donaldson ' +
-      'and Coxe) are excluded from the text. Built by tools/anf/anf02/build.mjs.',
+      'and Coxe) are excluded from the text. Built by tools/anf/build.mjs anf02.',
   },
   {
     ...patristicVolume('anf03',
@@ -684,7 +684,7 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       'Ante-Nicene Fathers, Vol. 3. Edited by Alexander Roberts and James Donaldson (first published ' +
       '1867, Edinburgh); revised for the American edition by A. Cleveland Coxe (first published 1885, ' +
       'Buffalo, NY). All editors deceased before 1930; text in the public domain in the United States. ' +
-      'Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/anf03). Editorial footnotes excluded. Built by tools/anf/anf03/build.mjs.',
+      'Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/anf03). Editorial footnotes excluded. Built by tools/anf/build.mjs anf03.',
   },
   {
     ...patristicVolume('anf04',
@@ -698,7 +698,7 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       'Ante-Nicene Fathers, Vol. 4. Edited by Alexander Roberts and James Donaldson (first published ' +
       '1867, Edinburgh); revised for the American edition by A. Cleveland Coxe (first published 1885, ' +
       'Buffalo, NY). All editors deceased before 1930; text in the public domain in the United States. ' +
-      'Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/anf04). Editorial footnotes excluded. Built by tools/anf/anf04/build.mjs.',
+      'Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/anf04). Editorial footnotes excluded. Built by tools/anf/build.mjs anf04.',
   },
   {
     ...patristicVolume('anf05',
@@ -712,7 +712,7 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       'Ante-Nicene Fathers, Vol. 5. Edited by Alexander Roberts and James Donaldson (first published ' +
       '1867, Edinburgh); revised for the American edition by A. Cleveland Coxe (first published 1885, ' +
       'Buffalo, NY). All editors deceased before 1930; text in the public domain in the United States. ' +
-      'Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/anf05). Editorial footnotes excluded. Built by tools/anf/anf05/build.mjs.',
+      'Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/anf05). Editorial footnotes excluded. Built by tools/anf/build.mjs anf05.',
   },
   {
     ...patristicVolume('anf06',
@@ -726,7 +726,7 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       'Ante-Nicene Fathers, Vol. 6. Edited by Alexander Roberts and James Donaldson (first published ' +
       '1867, Edinburgh); revised for the American edition by A. Cleveland Coxe (first published 1885, ' +
       'Buffalo, NY). All editors deceased before 1930; text in the public domain in the United States. ' +
-      'Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/anf06). Editorial footnotes excluded. Built by tools/anf/anf06/build.mjs.',
+      'Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/anf06). Editorial footnotes excluded. Built by tools/anf/build.mjs anf06.',
   },
   {
     ...patristicVolume('anf07',
@@ -740,7 +740,7 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       'Ante-Nicene Fathers, Vol. 7. Edited by Alexander Roberts and James Donaldson (first published ' +
       '1867, Edinburgh); revised for the American edition by A. Cleveland Coxe (first published 1885, ' +
       'Buffalo, NY). All editors deceased before 1930; text in the public domain in the United States. ' +
-      'Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/anf07). Editorial footnotes excluded. Built by tools/anf/anf07/build.mjs.',
+      'Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/anf07). Editorial footnotes excluded. Built by tools/anf/build.mjs anf07.',
   },
   {
     ...patristicVolume('anf08',
@@ -754,7 +754,7 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       'Ante-Nicene Fathers, Vol. 8. Edited by Alexander Roberts and James Donaldson (first published ' +
       '1867, Edinburgh); revised for the American edition by A. Cleveland Coxe (first published 1885, ' +
       'Buffalo, NY). All editors deceased before 1930; text in the public domain in the United States. ' +
-      'Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/anf08). Editorial footnotes excluded. Built by tools/anf/anf08/build.mjs.',
+      'Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/anf08). Editorial footnotes excluded. Built by tools/anf/build.mjs anf08.',
   },
   {
     ...patristicVolume('anf09',
@@ -768,7 +768,7 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       'Ante-Nicene Fathers, Vol. 9. Edited by Alexander Roberts and James Donaldson (first published ' +
       '1867, Edinburgh); revised for the American edition by A. Cleveland Coxe (first published 1885, ' +
       'Buffalo, NY). All editors deceased before 1930; text in the public domain in the United States. ' +
-      'Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/anf09). Editorial footnotes excluded. Built by tools/anf/anf09/build.mjs.',
+      'Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/anf09). Editorial footnotes excluded. Built by tools/anf/build.mjs anf09.',
   },
   {
     // Shelved with the Ante-Nicene Fathers but deliberately NOT one of them:

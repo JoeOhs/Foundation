@@ -1733,7 +1733,7 @@ running list of what's done and what's next, not a commitment.
   "Part I" and "Part II", with each individual treatise title sitting as
   plain paragraph text rather than a TOC row of its own. Navigability gap,
   not a content or licensing one — the text is all there. Almost certainly
-  because `anf05/build.mjs` predates the depth-recursion fix documented for
+  because the ANF build (now `tools/anf/build.mjs`, shared by all nine) predates the depth-recursion fix documented for
   NPNF Series II below. Worth revisiting when that fix is generalised
   backwards.
 
