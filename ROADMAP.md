@@ -1918,7 +1918,8 @@ running list of what's done and what's next, not a commitment.
   Vols 1–4 still showed doubled book names ("Editor's Preface — Editor's
   Preface") and sat a TOC level deeper than the collapse rule intends, and
   Vols 1–8 never got the label folding. Every `npnf1NN/build.mjs` and
-  `src/npnf1NNImport.ts` is now byte-identical bar its own constants and
+  `src/npnf1NNImport.ts` (since folded, with the ANF and Series II
+  importers, into the one `src/patristicVolumeImport.ts`) is now byte-identical bar its own constants and
   provenance note (verified by hashing with ids and titles normalised away
   — a single hash across all fourteen). Rebuilding Vols 1–11 through it:
 

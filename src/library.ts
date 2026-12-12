@@ -6,17 +6,9 @@ import {
   asChapterTocWork, bibleJsonToParsedSource, scrollmapperJsonToParsedSource,
   type BibleJsonBook, type ScrollmapperJson,
 } from './bibleJsonFormat';
+import { patristicVolume } from './patristicVolumeImport';
 import { COMPANION_APPENDIX_TITLE, installCompanionAppendixes } from './companionAppendixImport';
 import { COMPANION_NOTES_TITLE, installCompanionNotes } from './companionNotesImport';
-import { ANF01_TITLE, installANF01 } from './anf01Import';
-import { ANF02_TITLE, installANF02 } from './anf02Import';
-import { ANF03_TITLE, installANF03 } from './anf03Import';
-import { ANF04_TITLE, installANF04 } from './anf04Import';
-import { ANF05_TITLE, installANF05 } from './anf05Import';
-import { ANF06_TITLE, installANF06 } from './anf06Import';
-import { ANF07_TITLE, installANF07 } from './anf07Import';
-import { ANF08_TITLE, installANF08 } from './anf08Import';
-import { ANF09_TITLE, installANF09 } from './anf09Import';
 import {
   HIPPOLYTUS_APOSTOLIC_TRADITION_TITLE,
   installHippolytusApostolicTradition,
@@ -24,34 +16,6 @@ import {
 import { JOSEPHUS_TITLE, installJosephus } from './josephusImport';
 import { FOXE_TITLE, installFoxe } from './foxeImport';
 import { OVID_TITLE, installOvid } from './ovidImport';
-import { NPNF101_TITLE, installNPNF101 } from './npnf101Import';
-import { NPNF102_TITLE, installNPNF102 } from './npnf102Import';
-import { NPNF103_TITLE, installNPNF103 } from './npnf103Import';
-import { NPNF104_TITLE, installNPNF104 } from './npnf104Import';
-import { NPNF105_TITLE, installNPNF105 } from './npnf105Import';
-import { NPNF106_TITLE, installNPNF106 } from './npnf106Import';
-import { NPNF107_TITLE, installNPNF107 } from './npnf107Import';
-import { NPNF108_TITLE, installNPNF108 } from './npnf108Import';
-import { NPNF109_TITLE, installNPNF109 } from './npnf109Import';
-import { NPNF110_TITLE, installNPNF110 } from './npnf110Import';
-import { NPNF111_TITLE, installNPNF111 } from './npnf111Import';
-import { NPNF112_TITLE, installNPNF112 } from './npnf112Import';
-import { NPNF113_TITLE, installNPNF113 } from './npnf113Import';
-import { NPNF114_TITLE, installNPNF114 } from './npnf114Import';
-import { NPNF201_TITLE, installNPNF201 } from './npnf201Import';
-import { NPNF202_TITLE, installNPNF202 } from './npnf202Import';
-import { NPNF203_TITLE, installNPNF203 } from './npnf203Import';
-import { NPNF204_TITLE, installNPNF204 } from './npnf204Import';
-import { NPNF205_TITLE, installNPNF205 } from './npnf205Import';
-import { NPNF206_TITLE, installNPNF206 } from './npnf206Import';
-import { NPNF207_TITLE, installNPNF207 } from './npnf207Import';
-import { NPNF208_TITLE, installNPNF208 } from './npnf208Import';
-import { NPNF209_TITLE, installNPNF209 } from './npnf209Import';
-import { NPNF210_TITLE, installNPNF210 } from './npnf210Import';
-import { NPNF211_TITLE, installNPNF211 } from './npnf211Import';
-import { NPNF212_TITLE, installNPNF212 } from './npnf212Import';
-import { NPNF213_TITLE, installNPNF213 } from './npnf213Import';
-import { NPNF214_TITLE, installNPNF214 } from './npnf214Import';
 import { SMITHS_TITLE, installSmiths } from './smithsImport';
 import { EASTON_TITLE, installEaston } from './eastonImport';
 import { ISBE_TITLE, installIsbe } from './isbeImport';
@@ -679,8 +643,8 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
     install: installFoxe,
   },
   {
-    id: 'anf01',
-    title: ANF01_TITLE,
+    ...patristicVolume('anf01',
+      'Ante-Nicene Fathers, Vol. 1: The Apostolic Fathers with Justin Martyr and Irenaeus'),
     language: 'en',
     type: 'extra-biblical',
     category: 'patristic',
@@ -692,11 +656,10 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       'Buffalo, NY). All editors deceased before 1930; text in the public domain in the United States. ' +
       'Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/anf01). Editorial footnotes (both Roberts/Donaldson ' +
       'and Coxe) are excluded from the text. Built by tools/anf/anf01/build.mjs.',
-    install: installANF01,
   },
   {
-    id: 'anf02',
-    title: ANF02_TITLE,
+    ...patristicVolume('anf02',
+      'Ante-Nicene Fathers, Vol. 2: Fathers of the Second Century'),
     language: 'en',
     type: 'extra-biblical',
     category: 'patristic',
@@ -708,11 +671,10 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       'Buffalo, NY). All editors deceased before 1930; text in the public domain in the United States. ' +
       'Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/anf02). Editorial footnotes (both Roberts/Donaldson ' +
       'and Coxe) are excluded from the text. Built by tools/anf/anf02/build.mjs.',
-    install: installANF02,
   },
   {
-    id: 'anf03',
-    title: ANF03_TITLE,
+    ...patristicVolume('anf03',
+      'Ante-Nicene Fathers, Vol. 3: Latin Christianity: Its Founder, Tertullian'),
     language: 'en',
     type: 'extra-biblical',
     category: 'patristic',
@@ -723,11 +685,10 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       '1867, Edinburgh); revised for the American edition by A. Cleveland Coxe (first published 1885, ' +
       'Buffalo, NY). All editors deceased before 1930; text in the public domain in the United States. ' +
       'Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/anf03). Editorial footnotes excluded. Built by tools/anf/anf03/build.mjs.',
-    install: installANF03,
   },
   {
-    id: 'anf04',
-    title: ANF04_TITLE,
+    ...patristicVolume('anf04',
+      'Ante-Nicene Fathers, Vol. 4: Tertullian, Part Fourth; Minucius Felix; Commodian; Origen, Parts First and Second'),
     language: 'en',
     type: 'extra-biblical',
     category: 'patristic',
@@ -738,11 +699,10 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       '1867, Edinburgh); revised for the American edition by A. Cleveland Coxe (first published 1885, ' +
       'Buffalo, NY). All editors deceased before 1930; text in the public domain in the United States. ' +
       'Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/anf04). Editorial footnotes excluded. Built by tools/anf/anf04/build.mjs.',
-    install: installANF04,
   },
   {
-    id: 'anf05',
-    title: ANF05_TITLE,
+    ...patristicVolume('anf05',
+      'Ante-Nicene Fathers, Vol. 5: Hippolytus, Cyprian, Caius, Novatian, Appendix'),
     language: 'en',
     type: 'extra-biblical',
     category: 'patristic',
@@ -753,11 +713,10 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       '1867, Edinburgh); revised for the American edition by A. Cleveland Coxe (first published 1885, ' +
       'Buffalo, NY). All editors deceased before 1930; text in the public domain in the United States. ' +
       'Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/anf05). Editorial footnotes excluded. Built by tools/anf/anf05/build.mjs.',
-    install: installANF05,
   },
   {
-    id: 'anf06',
-    title: ANF06_TITLE,
+    ...patristicVolume('anf06',
+      'Ante-Nicene Fathers, Vol. 6: Gregory Thaumaturgus, Dionysius the Great, Julius Africanus, Anatolius, and Minor Writers, Methodius, Arnobius'),
     language: 'en',
     type: 'extra-biblical',
     category: 'patristic',
@@ -768,11 +727,10 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       '1867, Edinburgh); revised for the American edition by A. Cleveland Coxe (first published 1885, ' +
       'Buffalo, NY). All editors deceased before 1930; text in the public domain in the United States. ' +
       'Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/anf06). Editorial footnotes excluded. Built by tools/anf/anf06/build.mjs.',
-    install: installANF06,
   },
   {
-    id: 'anf07',
-    title: ANF07_TITLE,
+    ...patristicVolume('anf07',
+      'Ante-Nicene Fathers, Vol. 7: Fathers of the Third and Fourth Centuries'),
     language: 'en',
     type: 'extra-biblical',
     category: 'patristic',
@@ -783,11 +741,10 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       '1867, Edinburgh); revised for the American edition by A. Cleveland Coxe (first published 1885, ' +
       'Buffalo, NY). All editors deceased before 1930; text in the public domain in the United States. ' +
       'Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/anf07). Editorial footnotes excluded. Built by tools/anf/anf07/build.mjs.',
-    install: installANF07,
   },
   {
-    id: 'anf08',
-    title: ANF08_TITLE,
+    ...patristicVolume('anf08',
+      'Ante-Nicene Fathers, Vol. 8: Fathers of the Third and Fourth Centuries (Continued)'),
     language: 'en',
     type: 'extra-biblical',
     category: 'patristic',
@@ -798,11 +755,10 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       '1867, Edinburgh); revised for the American edition by A. Cleveland Coxe (first published 1885, ' +
       'Buffalo, NY). All editors deceased before 1930; text in the public domain in the United States. ' +
       'Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/anf08). Editorial footnotes excluded. Built by tools/anf/anf08/build.mjs.',
-    install: installANF08,
   },
   {
-    id: 'anf09',
-    title: ANF09_TITLE,
+    ...patristicVolume('anf09',
+      'Ante-Nicene Fathers, Vol. 9: Recently Discovered Additions to Early Christian Literature'),
     language: 'en',
     type: 'extra-biblical',
     category: 'patristic',
@@ -813,7 +769,6 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       '1867, Edinburgh); revised for the American edition by A. Cleveland Coxe (first published 1885, ' +
       'Buffalo, NY). All editors deceased before 1930; text in the public domain in the United States. ' +
       'Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/anf09). Editorial footnotes excluded. Built by tools/anf/anf09/build.mjs.',
-    install: installANF09,
   },
   {
     // Shelved with the Ante-Nicene Fathers but deliberately NOT one of them:
@@ -847,8 +802,8 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
     install: installHippolytusApostolicTradition,
   },
   {
-    id: 'npnf101',
-    title: NPNF101_TITLE,
+    ...patristicVolume('npnf101',
+      'Nicene and Post-Nicene Fathers, Series I, Vol. 1: Augustine: Prolegomena, Confessions, Letters'),
     language: 'en',
     type: 'extra-biblical',
     category: 'patristic',
@@ -859,11 +814,10 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       '1886, Buffalo, NY, by the Christian Literature Publishing Co.). Editor deceased 1893; text in ' +
       'the public domain in the United States. Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/npnf101). ' +
       'Editorial footnotes excluded. Built by tools/npnf1/npnf101/build.mjs.',
-    install: installNPNF101,
   },
   {
-    id: 'npnf102',
-    title: NPNF102_TITLE,
+    ...patristicVolume('npnf102',
+      'Nicene and Post-Nicene Fathers, Series I, Vol. 2: Augustine: City of God, On Christian Doctrine'),
     language: 'en',
     type: 'extra-biblical',
     category: 'patristic',
@@ -874,11 +828,10 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       '1886–1889, Buffalo, NY, by the Christian Literature Publishing Co.). Editor deceased 1893; text ' +
       'in the public domain in the United States. Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/npnf102). ' +
       'Editorial footnotes excluded. Built by tools/npnf1/npnf102/build.mjs.',
-    install: installNPNF102,
   },
   {
-    id: 'npnf103',
-    title: NPNF103_TITLE,
+    ...patristicVolume('npnf103',
+      'Nicene and Post-Nicene Fathers, Series I, Vol. 3: Augustine: On the Holy Trinity, Doctrinal Treatises, Moral Treatises'),
     language: 'en',
     type: 'extra-biblical',
     category: 'patristic',
@@ -889,11 +842,10 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       '1886–1889, Buffalo, NY, by the Christian Literature Publishing Co.). Editor deceased 1893; text ' +
       'in the public domain in the United States. Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/npnf103). ' +
       'Editorial footnotes excluded. Built by tools/npnf1/npnf103/build.mjs.',
-    install: installNPNF103,
   },
   {
-    id: 'npnf104',
-    title: NPNF104_TITLE,
+    ...patristicVolume('npnf104',
+      'Nicene and Post-Nicene Fathers, Series I, Vol. 4: Augustine: Anti-Manichaean Writings, Anti-Donatist Writings'),
     language: 'en',
     type: 'extra-biblical',
     category: 'patristic',
@@ -904,11 +856,10 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       '1886–1889, Buffalo, NY, by the Christian Literature Publishing Co.). Editor deceased 1893; text ' +
       'in the public domain in the United States. Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/npnf104). ' +
       'Editorial footnotes excluded. Built by tools/npnf1/npnf104/build.mjs.',
-    install: installNPNF104,
   },
   {
-    id: 'npnf105',
-    title: NPNF105_TITLE,
+    ...patristicVolume('npnf105',
+      'Nicene and Post-Nicene Fathers, Series I, Vol. 5: Augustine: Anti-Pelagian Writings'),
     language: 'en',
     type: 'extra-biblical',
     category: 'patristic',
@@ -919,11 +870,10 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       '1886–1889, Buffalo, NY, by the Christian Literature Publishing Co.). Editor deceased 1893; text ' +
       'in the public domain in the United States. Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/npnf105). ' +
       'Editorial footnotes excluded. Built by tools/npnf1/npnf105/build.mjs.',
-    install: installNPNF105,
   },
   {
-    id: 'npnf106',
-    title: NPNF106_TITLE,
+    ...patristicVolume('npnf106',
+      'Nicene and Post-Nicene Fathers, Series I, Vol. 6: Augustine: Sermon on the Mount, Harmony of the Gospels, Homilies on the Gospels'),
     language: 'en',
     type: 'extra-biblical',
     category: 'patristic',
@@ -934,11 +884,10 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       '1886–1889, Buffalo, NY, by the Christian Literature Publishing Co.). Editor deceased 1893; text ' +
       'in the public domain in the United States. Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/npnf106). ' +
       'Editorial footnotes excluded. Built by tools/npnf1/npnf106/build.mjs.',
-    install: installNPNF106,
   },
   {
-    id: 'npnf107',
-    title: NPNF107_TITLE,
+    ...patristicVolume('npnf107',
+      'Nicene and Post-Nicene Fathers, Series I, Vol. 7: Augustine: Homilies on the Gospel of John, Homilies on the First Epistle of John, Soliloquies'),
     language: 'en',
     type: 'extra-biblical',
     category: 'patristic',
@@ -949,11 +898,10 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       '1886–1889, Buffalo, NY, by the Christian Literature Publishing Co.). Editor deceased 1893; text ' +
       'in the public domain in the United States. Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/npnf107). ' +
       'Editorial footnotes excluded. Built by tools/npnf1/npnf107/build.mjs.',
-    install: installNPNF107,
   },
   {
-    id: 'npnf108',
-    title: NPNF108_TITLE,
+    ...patristicVolume('npnf108',
+      'Nicene and Post-Nicene Fathers, Series I, Vol. 8: Augustine: Expositions on the Psalms'),
     language: 'en',
     type: 'extra-biblical',
     category: 'patristic',
@@ -964,11 +912,10 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       '1886–1889, Buffalo, NY, by the Christian Literature Publishing Co.). Editor deceased 1893; text ' +
       'in the public domain in the United States. Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/npnf108). ' +
       'Editorial footnotes excluded. Built by tools/npnf1/npnf108/build.mjs.',
-    install: installNPNF108,
   },
   {
-    id: 'npnf109',
-    title: NPNF109_TITLE,
+    ...patristicVolume('npnf109',
+      'Nicene and Post-Nicene Fathers, Series I, Vol. 9: Chrysostom: On the Priesthood, Ascetic Treatises, Select Homilies and Letters, Homilies on the Statues'),
     language: 'en',
     type: 'extra-biblical',
     category: 'patristic',
@@ -979,11 +926,10 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       '1886–1889, Buffalo, NY, by the Christian Literature Publishing Co.). Editor deceased 1893; text ' +
       'in the public domain in the United States. Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/npnf109). ' +
       'Editorial footnotes excluded. Built by tools/npnf1/npnf109/build.mjs.',
-    install: installNPNF109,
   },
   {
-    id: 'npnf110',
-    title: NPNF110_TITLE,
+    ...patristicVolume('npnf110',
+      'Nicene and Post-Nicene Fathers, Series I, Vol. 10: Chrysostom: Homilies on the Gospel of St. Matthew'),
     language: 'en',
     type: 'extra-biblical',
     category: 'patristic',
@@ -994,11 +940,10 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       '1886–1889, Buffalo, NY, by the Christian Literature Publishing Co.). Editor deceased 1893; text ' +
       'in the public domain in the United States. Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/npnf110). ' +
       'Editorial footnotes excluded. Built by tools/npnf1/npnf110/build.mjs.',
-    install: installNPNF110,
   },
   {
-    id: 'npnf111',
-    title: NPNF111_TITLE,
+    ...patristicVolume('npnf111',
+      'Nicene and Post-Nicene Fathers, Series I, Vol. 11: Chrysostom: Homilies on the Acts of the Apostles and the Epistle to the Romans'),
     language: 'en',
     type: 'extra-biblical',
     category: 'patristic',
@@ -1009,11 +954,10 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       '1886–1889, Buffalo, NY, by the Christian Literature Publishing Co.). Editor deceased 1893; text ' +
       'in the public domain in the United States. Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/npnf111). ' +
       'Editorial footnotes excluded. Built by tools/npnf1/npnf111/build.mjs.',
-    install: installNPNF111,
   },
   {
-    id: 'npnf112',
-    title: NPNF112_TITLE,
+    ...patristicVolume('npnf112',
+      'Nicene and Post-Nicene Fathers, Series I, Vol. 12: Chrysostom: Homilies on First and Second Corinthians'),
     language: 'en',
     type: 'extra-biblical',
     category: 'patristic',
@@ -1024,11 +968,10 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       '1886–1889, Buffalo, NY, by the Christian Literature Publishing Co.). Editor deceased 1893; text ' +
       'in the public domain in the United States. Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/npnf112). ' +
       'Editorial footnotes excluded. Built by tools/npnf1/npnf112/build.mjs.',
-    install: installNPNF112,
   },
   {
-    id: 'npnf113',
-    title: NPNF113_TITLE,
+    ...patristicVolume('npnf113',
+      'Nicene and Post-Nicene Fathers, Series I, Vol. 13: Chrysostom: Homilies on Galatians, Ephesians, Philippians, Colossians, Thessalonians, Timothy, Titus, and Philemon'),
     language: 'en',
     type: 'extra-biblical',
     category: 'patristic',
@@ -1039,11 +982,10 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       '1886–1889, Buffalo, NY, by the Christian Literature Publishing Co.). Editor deceased 1893; text ' +
       'in the public domain in the United States. Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/npnf113). ' +
       'Editorial footnotes excluded. Built by tools/npnf1/npnf113/build.mjs.',
-    install: installNPNF113,
   },
   {
-    id: 'npnf114',
-    title: NPNF114_TITLE,
+    ...patristicVolume('npnf114',
+      'Nicene and Post-Nicene Fathers, Series I, Vol. 14: Chrysostom: Homilies on the Gospel of St. John, Homilies on Hebrews'),
     language: 'en',
     type: 'extra-biblical',
     category: 'patristic',
@@ -1054,11 +996,10 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       '1886–1889, Buffalo, NY, by the Christian Literature Publishing Co.). Editor deceased 1893; text ' +
       'in the public domain in the United States. Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/npnf114). ' +
       'Editorial footnotes excluded. Built by tools/npnf1/npnf114/build.mjs.',
-    install: installNPNF114,
   },
   {
-    id: 'npnf201',
-    title: NPNF201_TITLE,
+    ...patristicVolume('npnf201',
+      'Nicene and Post-Nicene Fathers, Series II, Vol. 1: Eusebius: Church History, Life of Constantine the Great, Oration in Praise of Constantine'),
     language: 'en',
     type: 'extra-biblical',
     category: 'patristic',
@@ -1070,11 +1011,10 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       'deceased before 1925 (Schaff 1893, Wace 1924); text in the public domain in the United States. ' +
       'Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/npnf201). Editorial footnotes excluded. ' +
       'Built by tools/npnf2/npnf201/build.mjs.',
-    install: installNPNF201,
   },
   {
-    id: 'npnf202',
-    title: NPNF202_TITLE,
+    ...patristicVolume('npnf202',
+      'Nicene and Post-Nicene Fathers, Series II, Vol. 2: Socrates, Sozomenus: Church Histories'),
     language: 'en',
     type: 'extra-biblical',
     category: 'patristic',
@@ -1086,11 +1026,10 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       'deceased before 1925 (Schaff 1893, Wace 1924); text in the public domain in the United States. ' +
       'Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/npnf202). Editorial footnotes excluded. ' +
       'Built by tools/npnf2/npnf202/build.mjs.',
-    install: installNPNF202,
   },
   {
-    id: 'npnf203',
-    title: NPNF203_TITLE,
+    ...patristicVolume('npnf203',
+      'Nicene and Post-Nicene Fathers, Series II, Vol. 3: Theodoret, Jerome and Gennadius, Rufinus and Jerome: Historical Writings'),
     language: 'en',
     type: 'extra-biblical',
     category: 'patristic',
@@ -1102,11 +1041,10 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       'deceased before 1925 (Schaff 1893, Wace 1924); text in the public domain in the United States. ' +
       'Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/npnf203). Editorial footnotes excluded. ' +
       'Built by tools/npnf2/npnf203/build.mjs.',
-    install: installNPNF203,
   },
   {
-    id: 'npnf204',
-    title: NPNF204_TITLE,
+    ...patristicVolume('npnf204',
+      'Nicene and Post-Nicene Fathers, Series II, Vol. 4: Athanasius: Select Works and Letters'),
     language: 'en',
     type: 'extra-biblical',
     category: 'patristic',
@@ -1119,11 +1057,10 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       'text in the public domain in the United States. ' +
       'Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/npnf204). Editorial footnotes excluded. ' +
       'Built by tools/npnf2/npnf204/build.mjs.',
-    install: installNPNF204,
   },
   {
-    id: 'npnf205',
-    title: NPNF205_TITLE,
+    ...patristicVolume('npnf205',
+      'Nicene and Post-Nicene Fathers, Series II, Vol. 5: Gregory of Nyssa: Dogmatic Treatises, Select Writings and Letters'),
     language: 'en',
     type: 'extra-biblical',
     category: 'patristic',
@@ -1136,11 +1073,10 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       'public domain in the United States. ' +
       'Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/npnf205). Editorial footnotes excluded. ' +
       'Built by tools/npnf2/npnf205/build.mjs.',
-    install: installNPNF205,
   },
   {
-    id: 'npnf206',
-    title: NPNF206_TITLE,
+    ...patristicVolume('npnf206',
+      'Nicene and Post-Nicene Fathers, Series II, Vol. 6: Jerome: The Principal Works of St. Jerome'),
     language: 'en',
     type: 'extra-biblical',
     category: 'patristic',
@@ -1153,11 +1089,10 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       'public domain in the United States. ' +
       'Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/npnf206). Editorial footnotes excluded. ' +
       'Built by tools/npnf2/npnf206/build.mjs.',
-    install: installNPNF206,
   },
   {
-    id: 'npnf207',
-    title: NPNF207_TITLE,
+    ...patristicVolume('npnf207',
+      'Nicene and Post-Nicene Fathers, Series II, Vol. 7: Cyril of Jerusalem, Gregory Nazianzen'),
     language: 'en',
     type: 'extra-biblical',
     category: 'patristic',
@@ -1171,11 +1106,10 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       'public domain in the United States. ' +
       'Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/npnf207). Editorial footnotes excluded. ' +
       'Built by tools/npnf2/npnf207/build.mjs.',
-    install: installNPNF207,
   },
   {
-    id: 'npnf208',
-    title: NPNF208_TITLE,
+    ...patristicVolume('npnf208',
+      'Nicene and Post-Nicene Fathers, Series II, Vol. 8: Basil: Letters and Select Works'),
     language: 'en',
     type: 'extra-biblical',
     category: 'patristic',
@@ -1188,11 +1122,10 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       'in the public domain in the United States. ' +
       'Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/npnf208). Editorial footnotes excluded. ' +
       'Built by tools/npnf2/npnf208/build.mjs.',
-    install: installNPNF208,
   },
   {
-    id: 'npnf209',
-    title: NPNF209_TITLE,
+    ...patristicVolume('npnf209',
+      'Nicene and Post-Nicene Fathers, Series II, Vol. 9: Hilary of Poitiers, John of Damascus'),
     language: 'en',
     type: 'extra-biblical',
     category: 'patristic',
@@ -1206,11 +1139,10 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       'in the public domain in the United States. ' +
       'Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/npnf209). Editorial footnotes excluded. ' +
       'Built by tools/npnf2/npnf209/build.mjs.',
-    install: installNPNF209,
   },
   {
-    id: 'npnf210',
-    title: NPNF210_TITLE,
+    ...patristicVolume('npnf210',
+      'Nicene and Post-Nicene Fathers, Series II, Vol. 10: Ambrose: Select Works and Letters'),
     language: 'en',
     type: 'extra-biblical',
     category: 'patristic',
@@ -1222,11 +1154,10 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       + 'York, by the Christian Literature Publishing Co.). Published in the United States before 1929; text '
       + 'in the public domain in the United States. Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/npnf210). '
       + 'Editorial footnotes excluded. Built by tools/npnf2/npnf210/build.mjs.',
-    install: installNPNF210,
   },
   {
-    id: 'npnf211',
-    title: NPNF211_TITLE,
+    ...patristicVolume('npnf211',
+      'Nicene and Post-Nicene Fathers, Series II, Vol. 11: Sulpitius Severus, Vincent of Lérins, John Cassian'),
     language: 'en',
     type: 'extra-biblical',
     category: 'patristic',
@@ -1239,11 +1170,10 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       + 'Publishing Co.). Published in the United States before 1929; text in the public domain in the United '
       + 'States. Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/npnf211). Editorial footnotes excluded. Built '
       + 'by tools/npnf2/npnf211/build.mjs.',
-    install: installNPNF211,
   },
   {
-    id: 'npnf212',
-    title: NPNF212_TITLE,
+    ...patristicVolume('npnf212',
+      'Nicene and Post-Nicene Fathers, Series II, Vol. 12: Leo the Great, Gregory the Great (Part I)'),
     language: 'en',
     type: 'extra-biblical',
     category: 'patristic',
@@ -1256,11 +1186,10 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       + 'text in the public domain in the United States. Source: CCEL\'s ThML XML '
       + '(ccel.org/ccel/schaff/npnf212). Editorial footnotes excluded. Built by '
       + 'tools/npnf2/npnf212/build.mjs.',
-    install: installNPNF212,
   },
   {
-    id: 'npnf213',
-    title: NPNF213_TITLE,
+    ...patristicVolume('npnf213',
+      'Nicene and Post-Nicene Fathers, Series II, Vol. 13: Gregory the Great (Part II), Ephraim Syrus, Aphrahat'),
     language: 'en',
     type: 'extra-biblical',
     category: 'patristic',
@@ -1273,11 +1202,10 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       + 'Christian Literature Publishing Co.). Published in the United States before 1929; text in the public '
       + 'domain in the United States. Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/npnf213). Editorial '
       + 'footnotes excluded. Built by tools/npnf2/npnf213/build.mjs.',
-    install: installNPNF213,
   },
   {
-    id: 'npnf214',
-    title: NPNF214_TITLE,
+    ...patristicVolume('npnf214',
+      'Nicene and Post-Nicene Fathers, Series II, Vol. 14: The Seven Ecumenical Councils'),
     language: 'en',
     type: 'extra-biblical',
     category: 'patristic',
@@ -1289,7 +1217,6 @@ export const BUNDLED_LIBRARY: BundledLibraryEntry[] = [
       + 'York, by the Christian Literature Publishing Co.). Published in the United States before 1929; text '
       + 'in the public domain in the United States. Source: CCEL\'s ThML XML (ccel.org/ccel/schaff/npnf214). '
       + 'Editorial footnotes excluded. Built by tools/npnf2/npnf214/build.mjs.',
-    install: installNPNF214,
   },
   {
     id: 'smiths_dictionary',
