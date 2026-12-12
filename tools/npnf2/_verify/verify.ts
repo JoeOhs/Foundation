@@ -28,14 +28,17 @@ import {
   seedHighlightersIfEmpty, listHighlighters, setHighlightEntry, highlightsForEntries,
   removeHighlightEntry, addNote, allNotes, deleteNote, createLink, listLinks, deleteLink,
 } from '../../../src/db';
-import { installANF01 } from '../../../src/anf01Import';
-import { installNPNF101 } from '../../../src/npnf101Import';
-import { installNPNF209 } from '../../../src/npnf209Import';
-import { installNPNF210 } from '../../../src/npnf210Import';
-import { installNPNF211 } from '../../../src/npnf211Import';
-import { installNPNF212 } from '../../../src/npnf212Import';
-import { installNPNF213 } from '../../../src/npnf213Import';
-import { installNPNF214 } from '../../../src/npnf214Import';
+import { patristicVolume } from '../../../src/patristicVolumeImport';
+// Checks find sources by "Vol. N" in the title, so the stand-in titles keep it.
+const vol = (id: string) => patristicVolume(id, `${id} Vol. ${Number(id.slice(-2))}`).install;
+const installANF01 = vol('anf01');
+const installNPNF101 = vol('npnf101');
+const installNPNF209 = vol('npnf209');
+const installNPNF210 = vol('npnf210');
+const installNPNF211 = vol('npnf211');
+const installNPNF212 = vol('npnf212');
+const installNPNF213 = vol('npnf213');
+const installNPNF214 = vol('npnf214');
 
 const BUNDLES: Record<string, string> = {
   '/library/patristic/anf01.json': '../../public/library/patristic/anf01.json',

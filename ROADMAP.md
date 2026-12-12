@@ -1733,7 +1733,7 @@ running list of what's done and what's next, not a commitment.
   "Part I" and "Part II", with each individual treatise title sitting as
   plain paragraph text rather than a TOC row of its own. Navigability gap,
   not a content or licensing one — the text is all there. Almost certainly
-  because `anf05/build.mjs` predates the depth-recursion fix documented for
+  because the ANF build (now `tools/anf/build.mjs`, shared by all nine) predates the depth-recursion fix documented for
   NPNF Series II below. Worth revisiting when that fix is generalised
   backwards.
 
@@ -1853,7 +1853,7 @@ running list of what's done and what's next, not a commitment.
   - Vol. 13 — Chrysostom: Homilies on Galatians through Philemon (4 sections, 14 works, ~3,373 para)
   - Vol. 14 — Chrysostom: Homilies on the Gospel of St. John, Homilies on Hebrews (3 sections, 7 works, ~3,892 para)
 
-  Each installed from a bundled JSON built by `npnf1NN/build.mjs` from CCEL's
+  Each installed from a bundled JSON built by `tools/npnf1/build.mjs npnf1NN` from CCEL's
   public-domain ThML XML. Same compound-work + nested toc_entries pattern as
   Ante-Nicene Fathers: one `patristic` source per volume, Section → Work →
   Chapter TOC hierarchy adapted to each work's actual structure (Augustine's
@@ -1917,8 +1917,9 @@ running list of what's done and what's next, not a commitment.
   scripts had drifted into seven variants and the importers into three, so
   Vols 1–4 still showed doubled book names ("Editor's Preface — Editor's
   Preface") and sat a TOC level deeper than the collapse rule intends, and
-  Vols 1–8 never got the label folding. Every `npnf1NN/build.mjs` and
-  `src/npnf1NNImport.ts` is now byte-identical bar its own constants and
+  Vols 1–8 never got the label folding. Every `npnf1NN/build.mjs` (since folded into one `tools/npnf1/build.mjs`) and
+  `src/npnf1NNImport.ts` (since folded, with the ANF and Series II
+  importers, into the one `src/patristicVolumeImport.ts`) is now byte-identical bar its own constants and
   provenance note (verified by hashing with ids and titles normalised away
   — a single hash across all fourteen). Rebuilding Vols 1–11 through it:
 
